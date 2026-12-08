@@ -4,385 +4,401 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rizal & Philippine Heritage Quiz</title>
+<title>Rizal Studies | Self Assessment</title>
 <style>
-:root{
- --bg:#071426;--panel:#102541;--panel2:#173555;
- --blue:#268cff;--blue2:#56b4ff;--text:#f2f7ff;
- --muted:#9db4ce;--green:#35d49a;--red:#ff687d;
- --border:#244568;
+:root {
+  --bg:#071426; --panel:#10243d; --panel2:#142d4b;
+  --blue:#3b82f6; --light:#93c5fd; --text:#edf5ff;
+  --muted:#a7bdd6; --green:#22c55e; --red:#ef4444;
 }
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;padding:25px 15px;
- background:radial-gradient(circle at top,#12345b,#071426 65%);
- color:var(--text);font-family:Arial,Helvetica,sans-serif
+  margin:0;background:linear-gradient(145deg,#061326,#102c50);
+  color:var(--text);font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;padding:24px;
 }
-main{max-width:950px;margin:auto}
-header{text-align:center;margin:15px 0 30px}
-header h1{font-size:clamp(27px,5vw,43px);margin:0 0 9px}
-header p{color:var(--muted);font-size:17px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.set{
- background:linear-gradient(145deg,#15385e,#102541);
- border:1px solid var(--border);border-radius:20px;
- padding:23px;min-height:220px;display:flex;
- flex-direction:column;justify-content:space-between;
- box-shadow:0 12px 28px #0003
+.container{max-width:950px;margin:auto}
+header{text-align:center;margin:20px 0 32px}
+header h1{font-size:clamp(30px,5vw,46px);margin:0 0 10px}
+header p{color:var(--muted);font-size:17px}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card,.qbox,.result,.review-card{
+  background:var(--panel);border:1px solid #24476c;
+  border-radius:18px;padding:24px;
 }
-.set h2{font-size:24px;margin:0 0 10px}
-.set p{color:var(--muted);line-height:1.5;font-size:16px}
+.card{display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.set-no,.eyebrow{color:var(--light);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.card h2{margin:15px 0 8px}
+.card p{color:var(--muted);line-height:1.6}
 button{
- border:0;border-radius:12px;padding:15px 18px;
- font-size:17px;font-weight:700;cursor:pointer;
- background:var(--blue);color:white
+  border:0;border-radius:11px;padding:14px 18px;
+  font-size:16px;font-weight:bold;cursor:pointer;
+  transition:none;
 }
-button:hover{background:#1476e5}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:#203e60}
-.secondary:hover{background:#2c527b}
-#quiz,#result{display:none}
-.topline{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;flex-wrap:wrap;margin-bottom:15px
-}
-.meta{color:var(--muted);font-size:15px}
-.progress{
- height:9px;background:#1b3553;border-radius:20px;
- overflow:hidden;margin:15px 0 24px
-}
-#bar{height:100%;width:0;background:var(--blue2);transition:none}
-.question-card{
- background:linear-gradient(145deg,#122d4c,#0d2038);
- border:1px solid var(--border);border-radius:20px;
- padding:clamp(20px,4vw,35px)
-}
-.topic{
- color:var(--blue2);font-weight:bold;font-size:14px;
- text-transform:uppercase;letter-spacing:1px
-}
-#question{font-size:clamp(22px,4vw,30px);line-height:1.4;margin:17px 0 25px}
-.answers{display:grid;gap:12px}
-.answer{
- width:100%;text-align:left;background:#173555;
- border:1px solid #2c5278;color:var(--text);
- font-size:clamp(17px,3vw,20px);line-height:1.4;
- padding:18px;border-radius:13px
-}
-.answer:hover:not(:disabled){background:#214a73}
-.answer.correct{background:#124b3c;border-color:var(--green)}
-.answer.wrong{background:#572a3b;border-color:var(--red)}
-#feedback{
- display:none;margin-top:20px;padding:18px;
- border-radius:13px;background:#142f50;
- font-size:17px;line-height:1.6
-}
-#feedback strong{display:block;margin-bottom:6px}
-.actions{display:flex;gap:12px;margin-top:22px}
-.actions button{flex:1}
-.result-card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:20px;padding:30px;text-align:center
-}
-.score{font-size:clamp(50px,10vw,78px);font-weight:800;color:var(--blue2)}
-#review{margin-top:22px;text-align:left}
-.review-item{
- background:#102541;border:1px solid var(--border);
- border-radius:12px;padding:17px;margin:11px 0;line-height:1.6
-}
-.good{color:var(--green)}
-.bad{color:var(--red)}
+.btn{background:var(--blue);color:white}
+.btn:hover{background:#2563eb}
+.secondary{background:#24476c;color:white}
+.ghost{background:transparent;color:var(--light);border:1px solid #365b80}
+button:disabled{opacity:.4;cursor:not-allowed}
 .hidden{display:none!important}
-.result-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media(max-width:700px){
- .grid{grid-template-columns:1fr}
- .set{min-height:180px}
- body{padding:18px 12px}
+.note{margin-top:22px;padding:17px;background:#102c50;border-radius:12px;color:var(--muted);line-height:1.6}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.quiz-title{font-size:25px;font-weight:bold;margin-top:6px}
+.tiny{color:var(--muted);font-size:14px;margin:12px 0}
+.progress-wrap{height:9px;background:#1d3857;border-radius:20px;overflow:hidden;margin-bottom:22px}
+.progress{height:100%;width:0;background:var(--blue)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--light);font-size:13px;font-weight:bold;text-transform:uppercase}
+.question{font-size:clamp(21px,3.5vw,29px);font-weight:bold;line-height:1.4;margin:24px 0}
+.options{display:grid;gap:12px}
+.option{
+  width:100%;display:flex;align-items:center;gap:14px;
+  text-align:left;background:var(--panel2);color:var(--text);
+  border:2px solid transparent;font-size:18px;line-height:1.4;
+}
+.option:hover{border-color:var(--blue)}
+.option.selected{border-color:var(--blue);background:#1c416b}
+.letter{
+  flex-shrink:0;width:36px;height:36px;border-radius:9px;
+  background:#24476c;display:grid;place-items:center;color:var(--light)
+}
+.option.correct{border-color:var(--green)}
+.option.wrong{border-color:var(--red)}
+#feedback{margin-top:18px;line-height:1.6}
+.feedback-good{color:#86efac}
+.feedback-bad{color:#fca5a5}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.actions-right{display:flex;gap:10px;flex-wrap:wrap}
+.result{text-align:center;padding:35px 20px}
+.score{font-size:clamp(48px,9vw,72px);font-weight:bold;color:var(--light);margin:15px}
+.result p{color:var(--muted);line-height:1.6}
+.review{display:grid;gap:12px;margin-top:20px}
+.review-card{padding:18px}
+.review-card p{line-height:1.5}
+.review-correct{color:#86efac}
+.review-wrong{color:#fca5a5}
+@media(max-width:600px){
+ body{padding:14px}
+ .card,.qbox{padding:19px}
+ .quiz-head{align-items:flex-start}
+ .quiz-title{font-size:21px}
+ .actions button{font-size:14px;padding:12px}
 }
 </style>
 </head>
 <body>
-<main>
-
+<div class="container">
 <header>
- <h1>Rizal & Philippine Heritage</h1>
- <p>Self-Assessment Quiz</p>
+  <div class="eyebrow">PHILIPPINE HISTORY • SELF ASSESSMENT</div>
+  <h1>Rizal Studies Quiz</h1>
+  <p>Test your knowledge through three practice sets.</p>
 </header>
 
 <section id="home">
- <div class="grid" id="sets"></div>
-</section>
-
-<section id="quiz">
- <div class="topline">
-  <button class="secondary" onclick="goHome()">← Sets</button>
-  <div class="meta" id="setName"></div>
-  <div class="meta" id="counter"></div>
- </div>
- <div class="progress"><div id="bar"></div></div>
- <div class="question-card">
-  <div class="topic" id="topic"></div>
-  <h2 id="question"></h2>
-  <div class="answers" id="answers"></div>
-  <div id="feedback"></div>
-  <div class="actions">
-   <button id="next" onclick="nextQuestion()" disabled>Next Question →</button>
+  <div class="grid">
+    <article class="card">
+      <div>
+        <div class="set-no">SET 01 • BIOGRAPHY</div>
+        <h2>Life, Exile & Execution</h2>
+        <p>Rizal's childhood, family, education, travels, Dapitan, trial, and execution.</p>
+      </div>
+      <button class="btn" onclick="startSet(0)">Start Set 1 →</button>
+    </article>
+    <article class="card">
+      <div>
+        <div class="set-no">SET 02 • LITERATURE</div>
+        <h2>Works & Ideas</h2>
+        <p>Novels, essays, writings, reform movements, and Rizal's ideas.</p>
+      </div>
+      <button class="btn" onclick="startSet(1)">Start Set 2 →</button>
+    </article>
+    <article class="card">
+      <div>
+        <div class="set-no">SET 03 • PHILIPPINES</div>
+        <h2>Malolos & National Symbols</h2>
+        <p>Malolos Congress, Bayanihan, Philippine culture, and national symbols.</p>
+      </div>
+      <button class="btn" onclick="startSet(2)">Start Set 3 →</button>
+    </article>
   </div>
- </div>
-</section>
-
-<section id="result">
- <div class="result-card">
-  <h2 id="resultTitle">Set Completed!</h2>
-  <div class="score" id="score"></div>
-  <p id="resultMessage"></p>
-  <div class="result-buttons">
-   <button onclick="toggleReview()">Review Answers</button>
-   <button class="secondary" onclick="goHome()">Back to Sets</button>
+  <div class="note">
+    <strong>Instructions:</strong> Select a set and answer each question.
+    You will receive instant feedback after submitting your answer.
+    Each set contains 20 questions.
   </div>
-  <div id="review" class="hidden"></div>
- </div>
 </section>
 
-</main>
+<section id="quiz" class="hidden">
+  <div class="quiz-head">
+    <div>
+      <div class="eyebrow" id="set-label"></div>
+      <div class="quiz-title" id="quiz-title"></div>
+    </div>
+    <button class="ghost" onclick="goHome()">✕ Exit</button>
+  </div>
+  <div class="tiny" id="counter"></div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div id="question-host"></div>
+</section>
+
+<section id="results" class="hidden">
+  <div class="result">
+    <div class="eyebrow">ASSESSMENT COMPLETE</div>
+    <div class="score" id="score"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-message"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="secondary" onclick="reviewAnswers()">Review Answers</button>
+      <button class="btn" onclick="goHome()">Back to Sets</button>
+      <button class="ghost" onclick="retrySet()">Retry Set</button>
+    </div>
+  </div>
+  <div id="review" class="review hidden"></div>
+</section>
+</div>
 
 <script>
-const Q=(topic,question,correct,w1,w2,w3,explanation)=>({
- topic,question,choices:[correct,w1,w2,w3],correct,explanation
-});
+function Q(q, opts, correct, why) {
+  return {q, opts, correct, why};
+}
 
-const sets=[
+const sets = [
 {
- title:"Set 1",
- subtitle:"Rizal's Life, Exile, Trials & Death",
+ title:"Life, Exile & Execution",
  questions:[
- Q("Early Life","When was José Rizal born?","June 19, 1861","June 12, 1861","December 30, 1861","July 7, 1862","Rizal was born on June 19, 1861, in Calamba, Laguna."),
- Q("Family","Who was Rizal's mother?","Teodora Alonso Realonda","Narcisa Rizal","Lucia Rizal","Saturnina Rizal","Teodora Alonso Realonda was Rizal's mother."),
- Q("Family","Who was Rizal's father?","Francisco Mercado","Paciano Mercado","José Alberto Alonso","Juan Mercado","Francisco Mercado was Rizal's father."),
- Q("Siblings","How many siblings did José Rizal have?","Ten","Nine","Eleven","Twelve","Rizal was the seventh of eleven children."),
- Q("Education","Where did Rizal earn his Bachelor of Arts degree?","Ateneo Municipal de Manila","University of Santo Tomas","University of Madrid","Colegio de San Juan de Letran","He completed his Bachelor of Arts at Ateneo Municipal de Manila."),
- Q("Education","Which university did Rizal attend to study medicine in the Philippines?","University of Santo Tomas","Ateneo Municipal","University of the Philippines","Colegio de San Carlos","Rizal studied medicine at the University of Santo Tomas."),
- Q("Travel","Which country did Rizal first visit during his journey to Europe in 1882?","Singapore","Japan","Germany","France","Rizal traveled to Singapore before continuing to Europe."),
- Q("Exile","Where was Rizal exiled in 1892?","Dapitan","Cavite","Hong Kong","Madrid","Rizal was exiled to Dapitan in Mindanao."),
- Q("Exile","Who ordered Rizal's deportation to Dapitan?","Governor-General Eulogio Despujol","Camilo Polavieja","Ramón Blanco","Rafael de Echague","Eulogio Despujol ordered Rizal's deportation in 1892."),
- Q("Dapitan","How long did Rizal stay in Dapitan?","About four years","About one year","About two years","About six years","Rizal lived in Dapitan from 1892 until 1896."),
- Q("Dapitan","Which activity was part of Rizal's work in Dapitan?","Teaching and practicing medicine","Serving as a Spanish governor","Leading a Spanish military unit","Working as a colonial tax collector","Rizal practiced medicine, taught students, farmed, and helped improve the community."),
- Q("La Liga Filipina","When was La Liga Filipina founded?","July 3, 1892","June 19, 1892","December 30, 1892","August 23, 1896","Rizal founded La Liga Filipina on July 3, 1892."),
- Q("Trial","What were the major charges brought against Rizal?","Rebellion, sedition, and illegal association","Piracy, theft, and murder","Treason against Germany","Forgery and tax evasion","Spanish authorities charged Rizal with rebellion, sedition, and illegal association."),
- Q("Trial","Which court tried Rizal in December 1896?","A Spanish military court","A civilian court in Dapitan","The Malolos Congress","The Supreme Court of the Philippines","Rizal was tried by a Spanish military court."),
- Q("Execution","On what date was Rizal executed?","December 30, 1896","June 19, 1896","August 30, 1896","January 1, 1897","Rizal was executed on December 30, 1896."),
- Q("Execution","Where was Rizal executed?","Bagumbayan","Fort Santiago","Dapitan","Calamba","Rizal was executed at Bagumbayan, now part of Rizal Park."),
- Q("Death","Who was the Spanish governor-general during Rizal's execution?","Camilo de Polavieja","Eulogio Despujol","Ramón Blanco","Fernando Primo de Rivera","Camilo de Polavieja was governor-general at the time."),
- Q("Last Words","What was the title of Rizal's final poem?","Mi Último Adiós","A La Juventud Filipina","Noli Me Tangere","El Consejo de los Dioses","Mi Último Adiós means My Last Farewell."),
- Q("Last Days","Where was Rizal imprisoned before his execution?","Fort Santiago","Bilibid Prison","Malacañang Palace","Fort San Pedro","Rizal was imprisoned at Fort Santiago before his execution."),
- Q("Legacy","What is commemorated on December 30 in the Philippines?","Rizal Day","Independence Day","Bonifacio Day","National Heroes Day","December 30 is observed as Rizal Day.")
+ Q("How many siblings did José Rizal have?",["10","9","11","12"],"10","José Rizal had 10 siblings. There were 11 children in the family, including José."),
+ Q("What was José Rizal's complete name?",["José Protacio Rizal Mercado y Alonso Realonda","José Mercado Protacio Luna","José Rizal Alonso y Mercado","José Protacio Alonso Rizal"],"José Protacio Rizal Mercado y Alonso Realonda","His full name was José Protacio Rizal Mercado y Alonso Realonda."),
+ Q("When was José Rizal born?",["June 19, 1861","June 26, 1861","June 19, 1862","July 19, 1861"],"June 19, 1861","Rizal was born on June 19, 1861."),
+ Q("Where was José Rizal born?",["Calamba, Laguna","Manila","Dapitan","Biñan"],"Calamba, Laguna","Rizal was born in Calamba, Laguna."),
+ Q("Who was Rizal's mother?",["Teodora Alonso Realonda","Narcisa Rizal","Lucia Rizal","Trinidad Rizal"],"Teodora Alonso Realonda","Teodora Alonso Realonda was Rizal's mother."),
+ Q("Who was Rizal's father?",["Francisco Mercado","Paciano Rizal","José Alberto","Juan Mercado"],"Francisco Mercado","Francisco Mercado was Rizal's father."),
+ Q("Who was Rizal's older brother and close confidant?",["Paciano","Saturnina","José Alberto","Soledad"],"Paciano","Paciano Rizal supported José and influenced his development."),
+ Q("At what age did Rizal learn to read and write?",["About five years old","About ten years old","About seven years old","About twelve years old"],"About five years old","Rizal showed early intelligence and learned at a young age."),
+ Q("Where did Rizal receive his secondary education?",["Ateneo Municipal de Manila","University of Santo Tomas","University of the Philippines","Colegio de San Juan de Letran"],"Ateneo Municipal de Manila","Rizal studied at Ateneo Municipal de Manila."),
+ Q("What course did Rizal initially take at UST?",["Philosophy and Letters","Engineering","Law","Theology"],"Philosophy and Letters","Rizal initially enrolled in Philosophy and Letters before studying medicine."),
+ Q("What profession did Rizal pursue?",["Medicine","Architecture","Military science","Agriculture"],"Medicine","Rizal studied medicine, specializing in ophthalmology."),
+ Q("Why did Rizal specialize in ophthalmology?",["To help treat his mother's eyesight","To become a military doctor","To study animal diseases","To work in a government office"],"To help treat his mother's eyesight","He wanted to help his mother, who had an eye condition."),
+ Q("Where did Rizal study ophthalmology in Spain?",["University of Madrid","University of Barcelona only","University of Paris","University of London"],"University of Madrid","Rizal pursued medical studies in Madrid."),
+ Q("What was Rizal's first novel?",["Noli Me Tangere","El Filibusterismo","Makamisa","The Indolence of the Filipino"],"Noli Me Tangere","Noli Me Tangere was published in 1887."),
+ Q("Where was Rizal exiled from 1892 to 1896?",["Dapitan","Cavite","Cebu","Bacolod"],"Dapitan","Rizal lived in exile in Dapitan, Mindanao."),
+ Q("In what year was Rizal exiled to Dapitan?",["1892","1887","1896","1898"],"1892","Rizal was exiled to Dapitan in 1892."),
+ Q("What organization did Rizal establish in 1892?",["La Liga Filipina","Katipunan","Propaganda Movement","Kilusang Bayan"],"La Liga Filipina","La Liga Filipina aimed to unite Filipinos and promote reforms."),
+ Q("Who founded the Katipunan?",["Andrés Bonifacio","José Rizal","Apolinario Mabini","Emilio Aguinaldo"],"Andrés Bonifacio","Andrés Bonifacio founded the Katipunan in 1892."),
+ Q("What was Rizal accused of by Spanish authorities?",["Rebellion, sedition, and illegal association","Piracy and theft","Murder and robbery","Espionage for Britain"],"Rebellion, sedition, and illegal association","These were among the charges brought against Rizal."),
+ Q("When was José Rizal executed?",["December 30, 1896","June 19, 1896","January 1, 1897","December 30, 1898"],"December 30, 1896","Rizal was executed on December 30, 1896.")
  ]
 },
 {
- title:"Set 2",
- subtitle:"Rizal's Literary Works & Ideas",
+ title:"Works & Ideas",
  questions:[
- Q("Noli Me Tangere","When was Noli Me Tangere first published?","1887","1885","1891","1896","Noli Me Tangere was published in Berlin in 1887."),
- Q("Noli Me Tangere","In which city was Noli Me Tangere published?","Berlin","Madrid","Paris","Ghent","The novel was published in Berlin, Germany."),
- Q("Noli Me Tangere","Who helped Rizal financially with the publication of Noli Me Tangere?","Máximo Viola","Marcelo H. del Pilar","Graciano López Jaena","Antonio Luna","Máximo Viola helped finance the publication."),
- Q("Noli Me Tangere","Who is the main character of Noli Me Tangere?","Juan Crisóstomo Ibarra","Simoun","Basilio","Isagani","Crisóstomo Ibarra is the central character of Noli Me Tangere."),
- Q("El Filibusterismo","When was El Filibusterismo published?","1891","1887","1889","1896","El Filibusterismo was published in 1891."),
- Q("El Filibusterismo","Where was El Filibusterismo published?","Ghent, Belgium","Berlin, Germany","Madrid, Spain","Paris, France","The second novel was published in Ghent, Belgium."),
- Q("El Filibusterismo","Who is the identity assumed by Simoun?","Crisóstomo Ibarra","Elias","Basilio","Isagani","Simoun is the transformed identity of Crisóstomo Ibarra."),
- Q("Literature","What is the sequel to Noli Me Tangere?","El Filibusterismo","Mi Último Adiós","La Solidaridad","A La Juventud Filipina","El Filibusterismo continues the story of Noli Me Tangere."),
- Q("A Century Hence","What is the Spanish title of The Philippines a Century Hence?","Filipinas dentro de cien años","Sobre la indolencia de los filipinos","La Solidaridad","El Amor Patrio","Filipinas dentro de cien años is the original Spanish title."),
- Q("A Century Hence","What central subject does The Philippines a Century Hence examine?","The possible future of the Philippines","The childhood of Spanish kings","The geography of Europe","The history of ancient Greece","Rizal discussed the possible future of the Philippines under colonial rule."),
- Q("A Century Hence","Where was The Philippines a Century Hence serialized?","La Solidaridad","Diariong Tagalog","Kalayaan","El Renacimiento","The essay appeared in La Solidaridad."),
- Q("Indolence","What is the Spanish title of The Indolence of the Filipinos?","Sobre la indolencia de los filipinos","Filipinas dentro de cien años","Mi Último Adiós","Noli Me Tangere","Its Spanish title is Sobre la indolencia de los filipinos."),
- Q("Indolence","What was Rizal's main argument about Filipino indolence?","It was influenced by historical and social conditions","It was an unchangeable racial characteristic","It was caused only by tropical weather","It was a natural preference for idleness","Rizal connected indolence to colonial oppression and social conditions."),
- Q("Indolence","Which colonial practice did Rizal criticize as contributing to indolence?","Forced labor","Universal free education","Equal political representation","Freedom of the press","Forced labor and other colonial abuses discouraged productivity."),
- Q("Propaganda Movement","What was the main goal of the Propaganda Movement?","To seek reforms and equal rights","To establish a Spanish monarchy in the Philippines","To abolish all schools","To create a European empire","The movement sought reforms, representation, and equal rights for Filipinos."),
- Q("La Solidaridad","In what year was La Solidaridad founded?","1889","1887","1891","1896","La Solidaridad began publication in 1889."),
- Q("La Solidaridad","Who founded La Solidaridad?","Graciano López Jaena","José Rizal","Andrés Bonifacio","Emilio Aguinaldo","Graciano López Jaena founded the newspaper."),
- Q("Literature","Which essay did Rizal write in honor of Filipino youth?","A La Juventud Filipina","Mi Último Adiós","The Indolence of the Filipinos","The Philippines a Century Hence","A La Juventud Filipina means To the Filipino Youth."),
- Q("Literature","What does Noli Me Tangere mean?","Touch Me Not","My Last Farewell","The Reign of Greed","To the Filipino Youth","Noli Me Tangere is Latin for Touch Me Not."),
- Q("Literature","What is the English title of El Filibusterismo?","The Reign of Greed","Touch Me Not","My Last Farewell","The Filipino Youth","El Filibusterismo is commonly translated as The Reign of Greed.")
+ Q("What does the title Noli Me Tangere mean?",["Touch Me Not","The Reign of Greed","My Last Farewell","The Lost Country"],"Touch Me Not","Noli Me Tangere is commonly translated as Touch Me Not."),
+ Q("When was Noli Me Tangere published?",["1887","1891","1892","1886"],"1887","The novel was published in Berlin in 1887."),
+ Q("Where was Noli Me Tangere published?",["Berlin, Germany","Madrid, Spain","Paris, France","London, England"],"Berlin, Germany","Rizal's first novel was published in Berlin."),
+ Q("What was Rizal's second novel?",["El Filibusterismo","Noli Me Tangere","Makamisa","La Solidaridad"],"El Filibusterismo","El Filibusterismo was Rizal's second novel."),
+ Q("When was El Filibusterismo published?",["1891","1887","1892","1896"],"1891","El Filibusterismo was published in Ghent in 1891."),
+ Q("Who helped finance the publication of El Filibusterismo?",["Valentín Ventura","Andrés Bonifacio","Marcelo H. del Pilar","Graciano López Jaena"],"Valentín Ventura","Valentín Ventura helped Rizal finance the publication."),
+ Q("Who is the main character of Noli Me Tangere?",["Crisostomo Ibarra","Simoun","Basilio","Elias"],"Crisostomo Ibarra","Crisostomo Ibarra is the central character of Noli Me Tangere."),
+ Q("Who is Simoun in El Filibusterismo?",["Crisostomo Ibarra in disguise","Elias's brother","A Spanish governor","Ateneo professor"],"Crisostomo Ibarra in disguise","Simoun is Ibarra's identity in the second novel."),
+ Q("What is the main focus of Noli Me Tangere?",["Social injustices under Spanish colonial rule","The American occupation","World War II","The Philippine-American War"],"Social injustices under Spanish colonial rule","The novel exposed abuses and problems in colonial Philippine society."),
+ Q("What is the general tone of El Filibusterismo?",["Darker and more revolutionary","Purely comedic","A children's adventure","A travel guide"],"Darker and more revolutionary","The second novel has a darker tone and explores revenge and revolution."),
+ Q("What is the meaning of La Solidaridad?",["The Solidarity","The Freedom","The Revolution","The New Society"],"The Solidarity","La Solidaridad was the newspaper of the Propaganda Movement."),
+ Q("What was the goal of the Propaganda Movement?",["To seek peaceful reforms","To establish a monarchy","To support colonial abuses","To end education"],"To seek peaceful reforms","The movement sought reforms and equal rights for Filipinos."),
+ Q("Who was known as the Great Propagandist?",["Graciano López Jaena","Andrés Bonifacio","Emilio Jacinto","Apolinario Mabini"],"Graciano López Jaena","López Jaena was a prominent Filipino propagandist and orator."),
+ Q("Who wrote the essay The Indolence of the Filipino?",["José Rizal","Marcelo H. del Pilar","Graciano López Jaena","Apolinario Mabini"],"José Rizal","Rizal wrote the essay to examine the causes of alleged Filipino indolence."),
+ Q("What did Rizal argue in The Indolence of the Filipino?",["Colonial conditions contributed to the problem","Filipinos were naturally lazy","Education should be prohibited","Trade should be stopped"],"Colonial conditions contributed to the problem","Rizal argued that colonial policies and abuses discouraged productivity."),
+ Q("What is the main subject of The Philippines a Century Hence?",["The Philippines' possible future","The history of Europe","The life of Magellan","The Spanish royal family"],"The Philippines' possible future","The essay discusses the possible future of the Philippines."),
+ Q("What was Rizal's pen name in some of his writings?",["Dimasalang","Plaridel","Taga-Ilog","Maypagasa"],"Dimasalang","Dimasalang was one of Rizal's pen names."),
+ Q("Who used the pen name Plaridel?",["Marcelo H. del Pilar","José Rizal","Graciano López Jaena","Juan Luna"],"Marcelo H. del Pilar","Plaridel was the pen name of Marcelo H. del Pilar."),
+ Q("What is Mi Último Adiós?",["Rizal's farewell poem","His first novel","A political organization","A newspaper"],"Rizal's farewell poem","Mi Último Adiós is Rizal's famous farewell poem."),
+ Q("What was Rizal's central method for achieving reform?",["Education and peaceful reform","Violence as the only solution","Isolation from society","Foreign rule"],"Education and peaceful reform","Rizal emphasized education, civic action, and peaceful reform.")
  ]
 },
 {
- title:"Set 3",
- subtitle:"Malolos, Bayanihan & National Symbols",
+ title:"Malolos & National Symbols",
  questions:[
- Q("Malolos","Where was the Malolos Congress held?","Barasoain Church","Fort Santiago","Ateneo Municipal","Rizal Park","The Malolos Congress met at Barasoain Church in Malolos, Bulacan."),
- Q("Malolos","In what year did the Malolos Congress convene?","1898","1896","1897","1901","The Malolos Congress convened in 1898."),
- Q("Malolos","Who became president of the First Philippine Republic?","Emilio Aguinaldo","Andrés Bonifacio","Apolinario Mabini","José Rizal","Emilio Aguinaldo became president of the First Philippine Republic."),
- Q("Malolos","What important document was produced by the Malolos Congress?","The Malolos Constitution","The Biak-na-Bato Constitution","The 1987 Constitution","The Treaty of Paris","The Congress drafted the constitution of the First Philippine Republic."),
- Q("Malolos","Was José Rizal a member of the Malolos Congress?","No, he had already been executed in 1896","Yes, he served as its president","Yes, he drafted the constitution","Yes, he represented Dapitan","Rizal died in 1896, two years before the Malolos Congress convened."),
- Q("Bayanihan","What does bayanihan traditionally mean?","Community cooperation and helping one another","Competing against neighboring communities","Working only for personal benefit","Avoiding community responsibilities","Bayanihan represents unity, cooperation, and communal assistance."),
- Q("Bayanihan","Which traditional scene best represents bayanihan?","Neighbors helping move a house","A person working alone in an office","Merchants competing in a market","Soldiers marching in a parade","The traditional image of bayanihan involves a community helping move a house."),
- Q("National Flower","What is the official national flower of the Philippines?","Sampaguita","Gumamela","Waling-waling","Ilang-ilang","Sampaguita was declared the national flower through Proclamation No. 652 in 1934."),
- Q("National Tree","What is the national tree of the Philippines?","Narra","Acacia","Molave","Mahogany","Narra is recognized as the national tree of the Philippines."),
- Q("National Bird","Which bird is the national bird of the Philippines?","Philippine Eagle","Maya","Kingfisher","Palawan Peacock-Pheasant","The Philippine Eagle is the country's national bird."),
- Q("National Language","What is the national language of the Philippines?","Filipino","English","Spanish","Cebuano","Filipino is the national language under the 1987 Constitution."),
- Q("Official Languages","Which pair consists of the official languages of the Philippines?","Filipino and English","Filipino and Spanish","English and Cebuano","Filipino and Tagalog","The 1987 Constitution identifies Filipino and English as official languages."),
- Q("National Anthem","What is the title of the Philippine national anthem?","Lupang Hinirang","Bayan Ko","Pilipinas Kong Mahal","Handog ng Pilipino sa Mundo","Lupang Hinirang is the Philippine national anthem."),
- Q("National Motto","Which phrase appears as the motto on the Philippine coat of arms?","Maka-Diyos, Maka-tao, Makakalikasan at Makabansa","Isang Bansa, Isang Diwa","Para sa Bayan at Kalayaan","Kapayapaan at Katarungan","The motto is Maka-Diyos, Maka-tao, Makakalikasan at Makabansa."),
- Q("National Fruit","Which fruit is commonly called the national fruit of the Philippines?","Mango","Banana","Pineapple","Papaya","Mango is commonly recognized as the national fruit, although it has no formal national-symbol designation by national law."),
- Q("National Animal","Which animal is commonly recognized as the national animal of the Philippines?","Carabao","Tamaraw","Tarsier","Philippine Eagle","The carabao is commonly recognized as the national animal, though it has no formal national-law designation."),
- Q("National Gem","Which gemstone is commonly associated with the Philippines as its national gem?","South Sea Pearl","Ruby","Sapphire","Emerald","The South Sea Pearl is commonly recognized as the national gem."),
- Q("National Dance","Which dance is commonly regarded as the Philippine national dance?","Tinikling","Singkil","Cariñosa","Pandanggo sa Ilaw","Tinikling is commonly recognized as the national dance."),
- Q("National Sport","Which sport is recognized as the Philippine national martial art and sport?","Arnis","Basketball","Sepak takraw","Volleyball","Arnis is recognized under Republic Act No. 9850."),
- Q("National Flag","What does the white triangle on the Philippine flag symbolize?","Equality and fraternity","The country's natural resources","The three main island groups","The country's independence alone","The white triangle represents equality and fraternity.")
+ Q("What was the Malolos Congress?",["A revolutionary assembly that drafted the Malolos Constitution","A Spanish military meeting","A religious gathering","A trade organization"],"A revolutionary assembly that drafted the Malolos Constitution","The Malolos Congress helped establish the First Philippine Republic."),
+ Q("Where was the Malolos Congress held?",["Malolos, Bulacan","Calamba, Laguna","Dapitan, Zamboanga","Cavite City"],"Malolos, Bulacan","The congress convened in Malolos, Bulacan."),
+ Q("In what year did the Malolos Congress convene?",["1898","1896","1892","1901"],"1898","The Malolos Congress convened in 1898."),
+ Q("What constitution was drafted by the Malolos Congress?",["Malolos Constitution","Biak-na-Bato Constitution","1987 Constitution","1935 Constitution"],"Malolos Constitution","The Malolos Constitution served as the constitution of the First Philippine Republic."),
+ Q("Who became the first president of the First Philippine Republic?",["Emilio Aguinaldo","Andrés Bonifacio","Apolinario Mabini","Manuel Quezon"],"Emilio Aguinaldo","Aguinaldo became president of the First Philippine Republic."),
+ Q("When was Philippine Independence proclaimed?",["June 12, 1898","December 30, 1896","July 4, 1946","August 21, 1983"],"June 12, 1898","Independence was proclaimed in Kawit, Cavite, on June 12, 1898."),
+ Q("Who designed the Philippine flag?",["Emilio Aguinaldo","José Rizal","Juan Luna","Andrés Bonifacio"],"Emilio Aguinaldo","Aguinaldo designed the Philippine flag."),
+ Q("What does the three stars on the Philippine flag represent?",["Luzon, Visayas, and Mindanao","Three Filipino heroes","Three branches of government","Three major religions"],"Luzon, Visayas, and Mindanao","The three stars represent the country's three main island groups."),
+ Q("What does the sun on the Philippine flag represent?",["Liberty and independence","Agriculture only","The Spanish monarchy","The country's mountains"],"Liberty and independence","The sun symbolizes liberty and independence."),
+ Q("How many rays does the sun on the Philippine flag have?",["Eight","Seven","Nine","Ten"],"Eight","The eight rays represent the first eight provinces placed under martial law by Spain during the 1896 revolution."),
+ Q("What is the national flower of the Philippines?",["Sampaguita","Gumamela","Rosal","Ilang-ilang"],"Sampaguita","Sampaguita was declared the national flower in 1934."),
+ Q("What is the national tree of the Philippines?",["Narra","Acacia","Molave","Mahogany"],"Narra","Narra is recognized as the national tree."),
+ Q("What is the national bird of the Philippines?",["Philippine Eagle","Maya","Kingfisher","Hornbill"],"Philippine Eagle","The Philippine Eagle is the country's national bird."),
+ Q("What is the national language of the Philippines?",["Filipino","English","Spanish","Cebuano"],"Filipino","Filipino is the national language under the Constitution."),
+ Q("What are the two official languages of the Philippines?",["Filipino and English","Filipino and Spanish","English and Spanish","Cebuano and Filipino"],"Filipino and English","Filipino and English are the official languages."),
+ Q("What is the national anthem of the Philippines?",["Lupang Hinirang","Bayan Ko","Pilipinas Kong Mahal","Ako ay Pilipino"],"Lupang Hinirang","Lupang Hinirang is the national anthem."),
+ Q("Who composed the music of Lupang Hinirang?",["Julián Felipe","José Palma","Juan Luna","Antonio Molina"],"Julián Felipe","Julián Felipe composed the music of the national anthem."),
+ Q("Who wrote the poem that became the lyrics of Lupang Hinirang?",["José Palma","Julián Felipe","Andrés Bonifacio","Apolinario Mabini"],"José Palma","José Palma wrote the poem Filipinas, which was later translated and adapted."),
+ Q("What is the national martial art and sport of the Philippines?",["Arnis","Karate","Taekwondo","Judo"],"Arnis","Arnis was declared the national martial art and sport through Republic Act No. 9850."),
+ Q("What is the national motto found on the Philippine coat of arms?",["Maka-Diyos, Maka-tao, Makakalikasan at Makabansa","Unity, Peace, and Freedom","God, Country, and Family","Freedom, Equality, and Justice"],"Maka-Diyos, Maka-tao, Makakalikasan at Makabansa","The motto expresses devotion to God, people, nature, and country.")
  ]
 }
 ];
 
-let currentSet=0;
-let currentQuestion=0;
-let score=0;
-let answered=false;
-let history=[];
-let displayedChoices=[];
+let currentSet=0, qi=0, answers=[], lastSet=0, currentOptions=[];
 
-const $=id=>document.getElementById(id);
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("results").classList.add("hidden");
+ document.getElementById("review").classList.add("hidden");
+}
 
 function shuffle(array){
- const result=[...array];
- for(let i=result.length-1;i>0;i--){
+ const a=[...array];
+ for(let i=a.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
-  [result[i],result[j]]=[result[j],result[i]];
+  [a[i],a[j]]=[a[j],a[i]];
  }
- return result;
+ return a;
 }
 
-function renderSets(){
- $("sets").innerHTML=sets.map((s,i)=>`
-  <article class="set">
-   <div>
-    <h2>${s.title}</h2>
-    <p>${s.subtitle}</p>
-    <p>${s.questions.length} questions</p>
+function startSet(i){
+ currentSet=i;lastSet=i;qi=0;
+ answers=sets[i].questions.map(()=>null);
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("results").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("set-label").textContent=`SET 0${i+1} · 20 QUESTIONS`;
+ document.getElementById("quiz-title").textContent=sets[i].title;
+ renderQuestion();
+}
+
+function renderQuestion(){
+ const q=sets[currentSet].questions[qi];
+ document.getElementById("counter").textContent=
+ `QUESTION ${qi+1} OF ${sets[currentSet].questions.length}`;
+ document.getElementById("progress").style.width=
+ `${(qi/sets[currentSet].questions.length)*100}%`;
+
+ currentOptions=shuffle(q.opts);
+ const html=`
+ <div class="qbox">
+  <div class="qmeta"><span>QUESTION ${qi+1}</span><span>MULTIPLE CHOICE</span></div>
+  <div class="question">${q.q}</div>
+  <div class="options">
+   ${currentOptions.map((o,i)=>`
+    <button class="option" id="opt-${i}" onclick="chooseAnswer(${i})">
+     <span class="letter">${String.fromCharCode(65+i)}</span>
+     <span>${o}</span>
+    </button>`).join("")}
+  </div>
+  <div id="feedback"></div>
+  <div class="actions">
+   <button class="ghost" onclick="previous()" ${qi===0?"disabled":""}>← Previous</button>
+   <div class="actions-right">
+    <button class="secondary" onclick="resetCurrent()">Reset</button>
+    <button class="btn" id="next" onclick="nextQuestion()" disabled>
+     ${qi===sets[currentSet].questions.length-1?"Finish Set":"Next Question →"}
+    </button>
    </div>
-   <button onclick="startSet(${i})">Start Set →</button>
-  </article>
- `).join("");
+  </div>
+ </div>`;
+ document.getElementById("question-host").innerHTML=html;
+
+ if(answers[qi]!==null) showSavedAnswer();
 }
 
-function startSet(index){
- currentSet=index;
- currentQuestion=0;
- score=0;
- answered=false;
- history=[];
- $("home").style.display="none";
- $("result").style.display="none";
- $("quiz").style.display="block";
- showQuestion();
-}
-
-function showQuestion(){
- const set=sets[currentSet];
- const q=set.questions[currentQuestion];
- answered=false;
-
- $("setName").textContent=set.title;
- $("counter").textContent=`Question ${currentQuestion+1} / ${set.questions.length}`;
- $("bar").style.width=`${currentQuestion/set.questions.length*100}%`;
- $("topic").textContent=q.topic;
- $("question").textContent=q.question;
- $("feedback").style.display="none";
- $("feedback").innerHTML="";
- $("next").disabled=true;
- $("next").textContent=currentQuestion===set.questions.length-1?"See Results →":"Next Question →";
-
- displayedChoices=shuffle(q.choices);
-
- $("answers").innerHTML=displayedChoices.map((answer,i)=>`
-  <button class="answer" onclick="chooseAnswer(${i})">
-   <strong>${String.fromCharCode(65+i)}.</strong> ${answer}
-  </button>
- `).join("");
-}
-
-function chooseAnswer(index){
- if(answered)return;
- answered=true;
-
- const q=sets[currentSet].questions[currentQuestion];
- const selected=displayedChoices[index];
+function chooseAnswer(i){
+ if(answers[qi]!==null)return;
+ const q=sets[currentSet].questions[qi];
+ const selected=currentOptions[i];
+ answers[qi]=selected;
  const correct=selected===q.correct;
 
- if(correct)score++;
-
- history.push({
-  question:q.question,
-  chosen:selected,
-  correct:q.correct,
-  isCorrect:correct,
-  explanation:q.explanation
+ currentOptions.forEach((o,index)=>{
+  const b=document.getElementById(`opt-${index}`);
+  b.disabled=true;
+  if(o===q.correct)b.classList.add("correct");
+  if(index===i&&!correct)b.classList.add("wrong");
  });
 
- document.querySelectorAll(".answer").forEach((btn,i)=>{
-  btn.disabled=true;
-  if(displayedChoices[i]===q.correct)btn.classList.add("correct");
-  else if(i===index)btn.classList.add("wrong");
- });
+ document.getElementById("feedback").innerHTML=`
+ <p class="${correct?"feedback-good":"feedback-bad"}">
+ <strong>${correct?"✓ Correct!":"✗ Incorrect."}</strong><br>
+ ${correct?"Well done!":"Correct answer: "+q.correct}<br>
+ <span style="color:var(--muted)">${q.why}</span>
+ </p>`;
+ document.getElementById("next").disabled=false;
+}
 
- $("feedback").style.display="block";
- $("feedback").innerHTML=`
-  <strong style="color:${correct?"var(--green)":"var(--red)"}">
-   ${correct?"Correct!":"Not quite!"}
-  </strong>
-  ${q.explanation}
- `;
- $("next").disabled=false;
+function showSavedAnswer(){
+ const q=sets[currentSet].questions[qi];
+ const selected=answers[qi];
+ const correct=selected===q.correct;
+ currentOptions.forEach((o,index)=>{
+  const b=document.getElementById(`opt-${index}`);
+  b.disabled=true;
+  if(o===q.correct)b.classList.add("correct");
+  if(o===selected&&!correct)b.classList.add("wrong");
+ });
+ document.getElementById("feedback").innerHTML=`
+ <p class="${correct?"feedback-good":"feedback-bad"}">
+ <strong>${correct?"✓ Correct!":"✗ Incorrect."}</strong><br>
+ Correct answer: ${q.correct}<br>
+ <span style="color:var(--muted)">${q.why}</span>
+ </p>`;
+ document.getElementById("next").disabled=false;
+}
+
+function resetCurrent(){
+ answers[qi]=null;
+ renderQuestion();
+}
+
+function previous(){
+ if(qi>0){qi--;renderQuestion();}
 }
 
 function nextQuestion(){
- if(!answered)return;
-
- if(currentQuestion<sets[currentSet].questions.length-1){
-  currentQuestion++;
-  showQuestion();
+ if(answers[qi]===null)return;
+ if(qi<sets[currentSet].questions.length-1){
+  qi++;renderQuestion();
  }else{
-  showResult();
+  showResults();
  }
 }
 
-function showResult(){
- $("quiz").style.display="none";
- $("result").style.display="block";
-
- const total=sets[currentSet].questions.length;
- const percent=Math.round(score/total*100);
-
- $("score").textContent=`${score} / ${total}`;
- $("resultTitle").textContent=
-  percent>=80?"Excellent Work!":
-  percent>=60?"Good Effort!":"Keep Practicing!";
-
- $("resultMessage").textContent=
-  `You scored ${percent}%. Review your answers to strengthen your understanding.`;
-
- $("review").classList.add("hidden");
- $("review").innerHTML=history.map((h,i)=>`
-  <div class="review-item">
-   <strong>${i+1}. ${h.question}</strong><br>
-   Your answer:
-   <span class="${h.isCorrect?"good":"bad"}">${h.chosen}</span><br>
-   Correct answer:
-   <span class="good">${h.correct}</span><br>
-   <span class="meta">${h.explanation}</span>
-  </div>
- `).join("");
+function showResults(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("results").classList.remove("hidden");
+ const questions=sets[currentSet].questions;
+ const score=questions.reduce((total,q,i)=>total+(answers[i]===q.correct?1:0),0);
+ document.getElementById("score").textContent=`${score}/${questions.length}`;
+ document.getElementById("result-title").textContent=
+ score>=18?"Excellent work!":score>=15?"Great effort!":score>=10?"Keep practicing!":"Time to review!";
+ document.getElementById("result-message").textContent=
+ `You answered ${score} out of ${questions.length} questions correctly.`;
+ document.getElementById("review").classList.add("hidden");
 }
 
-function toggleReview(){
- $("review").classList.toggle("hidden");
+function reviewAnswers(){
+ const questions=sets[currentSet].questions;
+ const review=document.getElementById("review");
+ review.classList.remove("hidden");
+ review.innerHTML=questions.map((q,i)=>{
+  const correct=answers[i]===q.correct;
+  return `<div class="review-card">
+   <div class="eyebrow">QUESTION ${i+1}</div>
+   <p><strong>${q.q}</strong></p>
+   <p class="${correct?"review-correct":"review-wrong"}">
+    Your answer: ${answers[i]??"Not answered"}
+   </p>
+   <p class="review-correct">Correct answer: ${q.correct}</p>
+   <p style="color:var(--muted)">${q.why}</p>
+  </div>`;
+ }).join("");
+ review.scrollIntoView({behavior:"instant",block:"start"});
 }
 
-function goHome(){
- $("quiz").style.display="none";
- $("result").style.display="none";
- $("home").style.display="block";
+function retrySet(){
+ startSet(lastSet);
 }
-
-renderSets();
 </script>
 </body>
 </html>
