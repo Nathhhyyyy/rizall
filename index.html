@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizal Rapid Mastery — 3 Quiz Sets</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-2: #1b2333;
+      --border: #263147;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172033 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Compact top bar - zero fluff */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 4px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong { color: var(--text); }
+
+    .toggle-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .toggle-btn:hover { border-color: var(--muted); color: var(--text); }
+
+    /* Home: 3 Sets Grid directly visible */
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 740px) {
+      .sets-grid { grid-template-columns: 1fr; }
+    }
+
+    .set-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .set-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .set-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .set-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .set-badge.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .set-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .set-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .set-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+
+    .set-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .coverage-strip {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .coverage-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .coverage-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    /* Quiz View */
+    .hidden { display: none !important; }
+
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .streak-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .timer-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .timer-pill.danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #fbbf24);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-type {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .q-topic {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .q-counter {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 650;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      color: #f8fafc;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.14s ease;
+      line-height: 1.4;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #202a3d;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fef2f2;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--red);
+      border-color: var(--red);
+      color: #450a0a;
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    /* Professor's Rapid Takeaway */
+    .prof-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.9rem;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .prof-box.is-correct {
+      border-left-color: var(--green);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .prof-box.is-wrong {
+      border-left-color: var(--red);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .prof-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    /* Summary View */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .rank-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 56px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 560px) {
+      .topic-row { grid-template-columns: 1fr 48px; }
+      .topic-row .bar-wrap { display: none; }
+    }
+
+    .bar-wrap {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand" onclick="goHome()" title="Back to 3 Sets">
+        <span class="brand-dot"></span>
+        <h1>Rizal Quiz Lab</h1>
+      </div>
+      <div class="top-controls">
+        <button id="blitzToggle" class="toggle-btn" onclick="toggleBlitz()">⏱ 15s Blitz: OFF</button>
+        <button id="shuffleToggle" class="toggle-btn" onclick="toggleShuffle()">🔀 Shuffle: OFF</button>
+        <span class="pill">Mastered: <strong id="globalMastery">0 / 75</strong></span>
+      </div>
+    </div>
+
+    <!-- HOME: Straight to the 3 Sets -->
+    <main id="homeView">
+      <div class="sets-grid" id="setsGrid"></div>
+      <div class="coverage-strip">
+        <span>Coverage:</span>
+        <div class="coverage-topics">
+          <span class="coverage-chip">Trials & Execution</span>
+          <span class="coverage-chip">Philippines a Century Hence</span>
+          <span class="coverage-chip">Women of Malolos</span>
+          <span class="coverage-chip">Indolence of the Filipinos</span>
+          <span class="coverage-chip">Bayanihan</span>
+          <span class="coverage-chip">National Motto & Flower</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-hud">
+        <div class="hud-left">
+          <button class="btn-ghost" onclick="goHome()">← Sets</button>
+          <span id="activeSetLabel" style="font-weight:700; font-size:0.92rem;"></span>
+        </div>
+        <div class="hud-stats">
+          <span class="streak-pill" id="streakPill">🔥 Streak: 0</span>
+          <span class="timer-pill hidden" id="timerPill">15s</span>
+          <span class="pill">Score: <strong id="liveScore">0</strong></span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="q-type" id="qType">FAST FACT</span>
+            <span class="q-topic" id="qTopic">Topic</span>
+          </div>
+          <span class="q-counter" id="qCounter">1 / 25</span>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div id="profBox" class="prof-box hidden">
+          <div class="prof-label">
+            <span id="profVerdict">PROFESSOR'S TAKEAWAY</span>
+          </div>
+          <div id="profExplain"></div>
+        </div>
+
+        <div class="q-footer">
+          <span class="kbd-hint">Keys: 1–4 or A–D to answer · Enter/Space for next</span>
+          <button id="nextBtn" class="btn-primary hidden" onclick="nextQuestion()">Next Question →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="hidden">
+      <div class="summary-card">
+        <div class="summary-head">
+          <div>
+            <div class="score-big" id="finalScore">0 / 25</div>
+            <div class="rank-title" id="finalRank">Scholar</div>
+            <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;" id="finalSub"></div>
+          </div>
+          <div class="summary-actions">
+            <button id="retryMissedBtn" class="btn-primary hidden" onclick="retryMissed()">Drill Missed Only</button>
+            <button class="btn-ghost" onclick="restartCurrentSet()">Retake Set</button>
+            <button class="btn-ghost" onclick="goHome()">All 3 Sets</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:10px;">
+          Mastery by Topic
+        </div>
+        <div class="topic-breakdown" id="topicBreakdown"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SETS = [
+      {
+        id: "set1",
+        num: "Set 01",
+        title: "Core Essentials & Rapid Recall",
+        desc: "Lock in every must-know date, name, legal basis, and central thesis across all exam topics.",
+        tags: ["Key Facts", "Legal Bases", "Fast Recall"],
+        questions: [
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "On what exact date and time was José Rizal executed by firing squad at Bagumbayan?",
+            opts: [
+              "December 30, 1896 at 7:03 AM",
+              "December 26, 1896 at 6:30 AM",
+              "December 28, 1896 at 7:00 AM",
+              "December 30, 1897 at 7:03 AM"
+            ],
+            ans: 0,
+            exp: "Lock this in: <strong>December 30, 1896 at 7:03 AM</strong>. Dec 26 was his trial, Dec 28 was when Polavieja signed the death warrant."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "Which Spanish military officer did Rizal choose from a list of 106 names to serve as his defense counsel?",
+            opts: [
+              "Lt. José Taviel de Andrade",
+              "Lt. Luis Taviel de Andrade",
+              "Col. Francisco Olive",
+              "Capt. Rafael Domínguez"
+            ],
+            ans: 1,
+            exp: "<strong>Lt. Luis Taviel de Andrade</strong> was Rizal's lawyer. Don't mix him up with his brother <em>José</em> Taviel de Andrade, who was Rizal's bodyguard in Calamba (1887)!"
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "What were the three formal criminal charges filed against Rizal before the Spanish military court?",
+            opts: [
+              "Treason, heresy, and murder",
+              "Rebellion, sedition, and illegal association",
+              "Espionage, arson, and tax evasion",
+              "Subversion, libel, and mutiny"
+            ],
+            ans: 1,
+            exp: "Memory hook — <strong>RSI: Rebellion, Sedition, and Illegal Association</strong>. Spain tried to pin the Katipunan uprising and La Liga Filipina on him."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "Which Spanish Governor-General signed the order approving Rizal's death sentence on December 28, 1896?",
+            opts: [
+              "Gov. Gen. Ramón Blanco",
+              "Gov. Gen. Valeriano Weyler",
+              "Gov. Gen. Camilo de Polavieja",
+              "Gov. Gen. Eulogio Despujol"
+            ],
+            ans: 2,
+            exp: "<strong>Camilo de Polavieja</strong> replaced the more lenient Ramón Blanco in Dec 1896 and immediately signed Rizal's death warrant."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "To which sister did Rizal hand his alcohol cooking stove (cocinilla) while whispering in English, 'There is something inside'?",
+            opts: [
+              "Narcisa",
+              "Saturnina",
+              "Trinidad",
+              "María"
+            ],
+            ans: 2,
+            exp: "Rizal gave the stove hiding <em>Mi Último Adiós</em> to <strong>Trinidad</strong>. He spoke in English so the Spanish guards wouldn't understand!"
+          },
+          {
+            topic: "A Century Hence",
+            type: "FAST FACT",
+            q: "Where and in how many installments was Rizal's essay 'The Philippines a Century Hence' (Filipinas dentro de cien años) published?",
+            opts: [
+              "Diariong Tagalog in 2 parts (1882)",
+              "La Solidaridad in 4 parts (1889–1890)",
+              "El Renacimiento in 5 parts (1891)",
+              "Kalayaan in 3 parts (1896)"
+            ],
+            ans: 1,
+            exp: "Published in <strong>La Solidaridad</strong> in <strong>4 parts</strong> (Sept 30, 1889 to Feb 1, 1890). Contrast: <em>Indolence</em> had 5 parts!"
+          },
+          {
+            topic: "A Century Hence",
+            type: "PROPHETIC THESIS",
+            q: "In 'The Philippines a Century Hence,' which foreign power did Rizal predict would most likely attempt to colonize or intervene in the Philippines if Spain lost control?",
+            opts: [
+              "Imperial Japan",
+              "The German Empire",
+              "The United States of America",
+              "Great Britain"
+            ],
+            ans: 2,
+            exp: "Rizal accurately foresaw the <strong>United States</strong> ('the great American Republic') expanding into the Pacific—fulfilled just 8 years later in 1898!"
+          },
+          {
+            topic: "A Century Hence",
+            type: "CONCEPT",
+            q: "According to the opening line of 'The Philippines a Century Hence,' what must you examine first to foretell a nation's future?",
+            opts: [
+              "Its military alliances and naval strength",
+              "The book of its past",
+              "Its gold reserves and climate",
+              "The laws of its European rulers"
+            ],
+            ans: 1,
+            exp: "Famous quote: <em>'In order to read the destiny of a people, it is necessary to open the book of its past.'</em> History moves by cause and effect."
+          },
+          {
+            topic: "A Century Hence",
+            type: "FAST FACT",
+            q: "What did Rizal insist Spain must grant immediately if it hoped to keep the Philippines peacefully within the Spanish empire?",
+            opts: [
+              "Free land titles to all friar estates",
+              "Freedom of the press and Filipino representation in the Spanish Cortes",
+              "Mandatory Spanish military conscription",
+              "Replacement of the Governor-General with a Filipino king"
+            ],
+            ans: 1,
+            exp: "Rizal called <strong>free press</strong> and <strong>representation in the Cortes</strong> the two sine qua non reforms—without them, revolution becomes inevitable."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "FAST FACT",
+            q: "Why did the 20 young women of Malolos courageously petition Governor-General Valeriano Weyler in December 1888?",
+            opts: [
+              "To abolish the tribute tax for widows",
+              "To open a night school where they could learn Spanish",
+              "To allow women to vote in municipal elections",
+              "To expel the Spanish Guardia Civil from Bulacan"
+            ],
+            ans: 1,
+            exp: "They wanted a <strong>night school to learn Spanish</strong> under teacher Teodoro Sandiko, defying local friar Fr. Felipe García's opposition."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "FAST FACT",
+            q: "Where and in what language did Rizal write 'To the Young Women of Malolos' on February 22, 1889?",
+            opts: [
+              "Madrid, in Spanish",
+              "London, in Tagalog",
+              "Paris, in Tagalog",
+              "Berlin, in Spanish"
+            ],
+            ans: 1,
+            exp: "Written in <strong>London</strong> in <strong>Tagalog</strong> (<em>Sa Mga Kababayang Dalaga sa Malolos</em>) at the urging of Marcelo H. del Pilar!"
+          },
+          {
+            topic: "Women of Malolos",
+            type: "CONCEPT",
+            q: "Which ancient society's mothers did Rizal cite in the Malolos letter as models for raising brave, patriotic citizens rather than servile subjects?",
+            opts: [
+              "Athenian mothers",
+              "Spartan mothers",
+              "Roman patrician mothers",
+              "Carthaginian mothers"
+            ],
+            ans: 1,
+            exp: "Rizal praised <strong>Spartan mothers</strong> ('Return with your shield or upon it') to urge Filipinas to raise dignified, fearless children."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "CONCEPT",
+            q: "According to Rizal's letter to the Women of Malolos, what defines true religiosity?",
+            opts: [
+              "Kissing the friars' hands and buying numerous scapulars",
+              "Memorizing Latin prayers without questioning",
+              "Spotless conduct, pure intentions, and using God-given reason",
+              "Attending novenas all day while neglecting civic duties"
+            ],
+            ans: 2,
+            exp: "Rizal contrasted <strong>friar-taught blind obedience</strong> with <strong>true faith</strong>: clean conscience, moral action, and using reason (<em>isip</em>) given by God."
+          },
+          {
+            topic: "Indolence",
+            type: "FAST FACT",
+            q: "What was Rizal's fundamental thesis in 'The Indolence of the Filipinos' (1890)?",
+            opts: [
+              "Filipinos were naturally lazy even before Spain arrived",
+              "Indolence did not exist at all during the Spanish period",
+              "Indolence existed as a symptom/chronic illness caused by misgovernment, not racial nature",
+              "Only climate caused indolence, and Spanish policies had no effect"
+            ],
+            ans: 2,
+            exp: "Crucial nuance: Rizal <strong>did NOT deny</strong> indolence existed—he proved it was a <strong>colonial symptom</strong> (like a poorly treated illness), NOT an innate racial trait."
+          },
+          {
+            topic: "Indolence",
+            type: "FAST FACT",
+            q: "Which 1609 historical chronicle did Rizal frequently cite to prove that pre-colonial Filipinos were industrious traders, miners, and shipbuilders?",
+            opts: [
+              "Pedro Chirino's Relación",
+              "Antonio de Morga's Sucesos de las Islas Filipinas",
+              "Fr. Gaspar de San Agustín's Conquistas",
+              "Juan de Plasencia's Customs of the Tagalogs"
+            ],
+            ans: 1,
+            exp: "Rizal had just annotated <strong>Morga's Sucesos (1609)</strong> in London, giving him airtight Spanish evidence of thriving pre-colonial Filipino industry."
+          },
+          {
+            topic: "Indolence",
+            type: "CAUSE & EFFECT",
+            q: "How did the Manila–Acapulco Galleon Trade contribute to Filipino indolence according to Rizal?",
+            opts: [
+              "It banned Filipinos from riding ships to Spain",
+              "It cut off thriving trade with Asian neighbors and monopolized commerce for Spanish elites",
+              "It made Filipinos wealthy overnight so they stopped working",
+              "It forced all farmers to become sailors in Acapulco"
+            ],
+            ans: 1,
+            exp: "The <strong>Galleon Trade</strong> strangled direct Filipino trade with China, Japan, and Siam, killing local enterprise and leaving natives with no market incentives."
+          },
+          {
+            topic: "Indolence",
+            type: "FAST FACT",
+            q: "At the conclusion of 'The Indolence of the Filipinos,' what two-word cure did Rizal prescribe for the nation's malaise?",
+            opts: [
+              "Prayer and patience",
+              "Education and liberty",
+              "Wealth and industrialization",
+              "Taxation and discipline"
+            ],
+            ans: 1,
+            exp: "Remember the twin cure: <strong>Education and Liberty</strong>! Without freedom and proper schooling, human dignity and initiative wither."
+          },
+          {
+            topic: "Bayanihan",
+            type: "CONCEPT",
+            q: "What are the root words behind 'Bayanihan' and how does it reflect Filipino heroism?",
+            opts: [
+              "Derived from 'bayan' (community/nation) and 'bayani' (hero)—collective mutual aid without expecting reward",
+              "Derived from 'bayad' (payment)—paid neighborhood labor",
+              "Derived from 'bayan' and 'ani' (harvest)—strictly agricultural harvesting",
+              "Borrowed from the Spanish word 'bañera'"
+            ],
+            ans: 0,
+            exp: "<strong>Bayan + Bayani = Bayanihan</strong>: literally becoming heroes for the community by lifting together (like carrying a <em>bahay kubo</em>) freely."
+          },
+          {
+            topic: "Bayanihan",
+            type: "HISTORY LINK",
+            q: "Which organization founded by Rizal on July 3, 1892 institutionalized the spirit of Bayanihan with the motto 'Unus instar omnium' (One like all)?",
+            opts: [
+              "La Solidaridad",
+              "La Liga Filipina",
+              "Indios Bravos",
+              "Kidlat Club"
+            ],
+            ans: 1,
+            exp: "<strong>La Liga Filipina</strong> aimed for mutual protection in every want and necessity, uniting Filipinos into one compact body—organized <em>bayanihan</em>!"
+          },
+          {
+            topic: "Bayanihan",
+            type: "HISTORY LINK",
+            q: "During his exile in Dapitan (1892–1896), how did Rizal turn Bayanihan into economic self-help for local farmers?",
+            opts: [
+              "He imported Chinese coolies to farm for free",
+              "He organized the Sociedad de Agricultores Dapitanos, a farmers' cooperative",
+              "He petitioned Madrid to abolish coconut farming",
+              "He bought all lands personally and charged rent"
+            ],
+            ans: 1,
+            exp: "Rizal founded the <strong>Sociedad de Agricultores Dapitanos</strong> (Dapitan Farmers' Cooperative) so farmers could pool resources and bypass abusive middlemen."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "LEGAL & SYMBOLS",
+            q: "What is the official National Motto of the Philippines as enacted in Republic Act No. 8491?",
+            opts: [
+              "Isang Bansa, Isang Diwa",
+              "Maka-Diyos, Maka-Tao, Makakalikasan at Makabansa",
+              "Para sa Diyos, Bayan, at Kalayaan",
+              "Dangal, Katapangan, at Katarungan"
+            ],
+            ans: 1,
+            exp: "Memorize the exact 4 pillars under <strong>RA 8491 (Sec. 40)</strong>: <strong>Maka-Diyos, Maka-Tao, Makakalikasan at Makabansa</strong>."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "LEGAL & SYMBOLS",
+            q: "Which 1998 Philippine law is known as the 'Flag and Heraldic Code of the Philippines,' establishing the National Motto?",
+            opts: [
+              "Republic Act No. 1425",
+              "Republic Act No. 8491",
+              "Republic Act No. 9850",
+              "Proclamation No. 652"
+            ],
+            ans: 1,
+            exp: "<strong>RA 8491</strong> (1998) governs the Flag, National Anthem, Pledge, Coat of Arms, Great Seal, and <strong>National Motto</strong>. (RA 1425 is the Rizal Law!)"
+          },
+          {
+            topic: "Motto & Flower",
+            type: "LEGAL & SYMBOLS",
+            q: "What is the official National Flower of the Philippines and its scientific name?",
+            opts: [
+              "Waling-waling (Vanda sanderiana)",
+              "Sampaguita (Jasminum sambac)",
+              "Ylang-ylang (Cananga odorata)",
+              "Gumamela (Hibiscus rosa-sinensis)"
+            ],
+            ans: 1,
+            exp: "<strong>Sampaguita (Jasminum sambac)</strong>! Waling-waling was proposed as a second national flower in Congress but vetoed in 2013."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "LEGAL & SYMBOLS",
+            q: "Who proclaimed the Sampaguita as the National Flower of the Philippines via Proclamation No. 652 on February 1, 1934?",
+            opts: [
+              "President Manuel L. Quezon",
+              "Governor-General Frank Murphy",
+              "President Emilio Aguinaldo",
+              "Governor-General William Howard Taft"
+            ],
+            ans: 1,
+            exp: "American Governor-General <strong>Frank Murphy</strong> issued <strong>Proclamation No. 652 (Feb 1, 1934)</strong>, declaring both Sampaguita (flower) and Narra (tree)."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "CULTURAL ORIGIN",
+            q: "According to popular folklore, the name 'Sampaguita' comes from which Tagalog phrase symbolizing fidelity and promise?",
+            opts: [
+              "Sumpang ginto (golden oath)",
+              "Sumpa kita (I pledge/promise to you)",
+              "Sampung gabi (ten nights)",
+              "Samba kita (I worship you)"
+            ],
+            ans: 1,
+            exp: "<strong>'Sumpa kita'</strong> ('I promise you')—which is why Sampaguita represents <strong>purity, devotion, humility, and fidelity</strong>."
+          }
+        ]
+      },
+      {
+        id: "set2",
+        num: "Set 02",
+        title: "Deep Analysis & Rizal's Mind",
+        desc: "Scenario questions, quote IDs, myth-busters, and cause-and-effect reasoning from Rizal's essays and final days.",
+        tags: ["Scenarios", "Quotes", "Myth-Busters"],
+        questions: [
+          {
+            topic: "Trials & Execution",
+            type: "SCENARIO",
+            q: "During Rizal's trial at Cuartel de España (Dec 26, 1896), why was his defense argument that he actually opposed the Katipunan uprising rejected by the court?",
+            opts: [
+              "Rizal refused to sign any defense manifesto",
+              "His brother Paciano testified against him under oath",
+              "The military court treated him as the 'moral inspiration' and founder of La Liga Filipina, which they equated with the Katipunan",
+              "Dr. Pio Valenzuela testified that Rizal funded the revolution"
+            ],
+            ans: 2,
+            exp: "To the Spanish court-martial, Rizal was the <strong>'soul of the rebellion'</strong>—even though he actually told Pio Valenzuela in Dapitan that an uprising without arms was premature."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "MYTH-BUSTER",
+            q: "What actually happened the moment the firing squad shot Rizal at Bagumbayan?",
+            opts: [
+              "He was blindfolded and shot squarely in the chest while kneeling",
+              "Shot in the back as a traitor, he twisted his body mid-fall so he landed face-up toward the rising sun",
+              "He shouted 'Mabuhay ang Pilipinas!' and fell face-down toward Manila Bay",
+              "A Spanish officer fired the final shot before the Filipino squad could aim"
+            ],
+            ans: 1,
+            exp: "Refused the blindfold, refused to kneel. Though forced to face the sea (shot in the back), Rizal <strong>twisted as he fell to lie face-up</strong> toward the morning sky!"
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "Who examined Rizal's pulse moments before his execution and was amazed to find it completely normal?",
+            opts: [
+              "Dr. Maximo Viola",
+              "Dr. Felipe Ruiz Castillo",
+              "Dr. Ferdinand Blumentritt",
+              "Dr. Lorenzo Marques"
+            ],
+            ans: 1,
+            exp: "Spanish military surgeon <strong>Dr. Felipe Ruiz Castillo</strong> checked his pulse and exclaimed it was calm and steady—proof of Rizal's composure before death."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "Why did Narcisa Rizal mark her brother's secret, unmarked grave at Paco Cemetery with the letters 'RPJ'?",
+            opts: [
+              "It stood for 'Republika ng Pilipinas ni José'",
+              "It was Rizal's initials reversed (José Protasio Rizal) to conceal the grave from Spanish authorities",
+              "It was the initials of the cemetery caretaker",
+              "It meant 'Requiescat in Pace, José'"
+            ],
+            ans: 1,
+            exp: "<strong>RPJ = José Protasio Rizal in reverse</strong>! The Spaniards buried him without a coffin or marker to prevent his grave from becoming a nationalist shrine."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "SCENARIO",
+            q: "A classmate insists Rizal died without ever writing a title on his final poem. Is that true?",
+            opts: [
+              "False — Rizal titled it 'Mi Último Adiós' on the cover page",
+              "True — Rizal left it untitled; Mariano Ponce later gave it the title 'Mi Último Adiós'",
+              "False — Josephine Bracken named it 'Mi Último Pensamiento'",
+              "True — And it was written in Tagalog"
+            ],
+            ans: 1,
+            exp: "Spot-on fact: Rizal left the 14-stanza poem <strong>untitled</strong>. It was briefly called <em>Mi Último Pensamiento</em> before <strong>Mariano Ponce</strong> popularized <em>Mi Último Adiós</em>."
+          },
+          {
+            topic: "A Century Hence",
+            type: "QUOTE ID",
+            q: "Which essay contains the warning: 'The Philippines will remain Spanish if she enters upon the life of law and civilization, if the rights of her inhabitants are respected'?",
+            opts: [
+              "The Indolence of the Filipinos",
+              "The Philippines a Century Hence",
+              "To the Young Women of Malolos",
+              "El Amor Patrio"
+            ],
+            ans: 1,
+            exp: "That conditional offer to Spain is the diplomatic heart of <strong>The Philippines a Century Hence</strong>—reform or lose the colony inevitably."
+          },
+          {
+            topic: "A Century Hence",
+            type: "CAUSE & EFFECT",
+            q: "In Part I of 'The Philippines a Century Hence,' how did Spanish military campaigns and forced labor weaken Filipino society?",
+            opts: [
+              "They industrialized the provinces too rapidly",
+              "They caused massive depopulation, poverty, and abandonment of farms and families",
+              "They turned all Filipinos into Spanish citizens",
+              "They eliminated piracy completely"
+            ],
+            ans: 1,
+            exp: "Filipinos were dragged to fight Spain's wars (Moluccas, Borneo, Dutch conflicts), causing <strong>depopulation, farm neglect, and broken cultural confidence</strong>."
+          },
+          {
+            topic: "A Century Hence",
+            type: "SCENARIO",
+            q: "Why did Rizal rule out European powers like Britain, Germany, and France as the main future threat to an independent Philippines?",
+            opts: [
+              "They had signed a treaty banning Asian colonies",
+              "They were already occupied with colonies in Africa, India, or Indochina, unlike the rising U.S. looking toward the Pacific",
+              "They lacked steamships to cross the Pacific",
+              "Rizal believed they would unconditionally protect Philippine neutrality"
+            ],
+            ans: 1,
+            exp: "Rizal analyzed global geopolitics like a strategist: Europe was busy partitioning Africa and Asia, leaving the <strong>United States</strong> hungry for Pacific expansion."
+          },
+          {
+            topic: "A Century Hence",
+            type: "CONCEPT",
+            q: "What psychological shift among Filipinos convinced Rizal that Spain could no longer suppress them indefinitely?",
+            opts: [
+              "Filipinos had discovered gunpowder in Cavite",
+              "An enlightened middle/intellectual class had emerged—awakened by shared suffering and education",
+              "All friars had voluntarily returned to Spain",
+              "Tagalog replaced Spanish in Madrid courts"
+            ],
+            ans: 1,
+            exp: "Rizal argued that <strong>enlightenment cannot be stuffed back into a bottle</strong>: once an educated class awakens national consciousness, tyranny's days are numbered."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "QUOTE ID",
+            q: "In 'To the Young Women of Malolos,' what does Rizal mean by: 'Men are born equal, naked, and without chains. They were not created by God to be enslaved'?",
+            opts: [
+              "Human dignity and reason belong to every person, so blind submission to friars violates God's will",
+              "Filipinos should abolish all forms of government and laws",
+              "Only men should resist Spanish authority",
+              "Poverty is a permanent divine punishment"
+            ],
+            ans: 0,
+            exp: "Rizal used <strong>natural equality and God-given reason</strong> to dismantle friar claims that questioning authority was a mortal sin."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "SCENARIO",
+            q: "A young woman in 1889 asks Rizal what kind of husband she should choose according to his Malolos letter. What would he advise?",
+            opts: [
+              "Choose the wealthiest landowner regardless of his character",
+              "Choose a timid man who obeys the parish priest without question",
+              "Choose a man of noble heart, courage, and honor who will not raise cowardly children",
+              "Avoid marriage entirely to stay in a convent"
+            ],
+            ans: 2,
+            exp: "Rizal urged women to reject weak, cowardly suitors: <strong>'No worthy woman should accept a man without honor and courage'</strong>, because cowardice breeds enslaved generations."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "MYTH-BUSTER",
+            q: "Who originally requested Rizal to write the congratulatory letter to the Women of Malolos?",
+            opts: [
+              "Graciano López Jaena",
+              "Marcelo H. del Pilar",
+              "Ferdinand Blumentritt",
+              "Andrés Bonifacio"
+            ],
+            ans: 1,
+            exp: "<strong>Marcelo H. del Pilar</strong> wrote to Rizal from Barcelona asking him to write in Tagalog to encourage the brave Bulakeñas."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "CONCEPT",
+            q: "In his closing '7 Points' to the Women of Malolos, why does Rizal say 'tyranny is only possible because of the cowardice of the oppressed'?",
+            opts: [
+              "Because Spanish soldiers had no weapons",
+              "Because people who tolerate abuse out of fear or ignorance keep tyrants in power",
+              "Because women were not allowed to enter churches",
+              "Because taxes were voluntary"
+            ],
+            ans: 1,
+            exp: "Classic Rizal principle: <strong>'There are no tyrants where there are no slaves.'</strong> Civic courage breaks oppression."
+          },
+          {
+            topic: "Indolence",
+            type: "SCENARIO",
+            q: "A Spanish critic claims Filipinos are lazy because they rest at noon. How does Rizal counter this in 'The Indolence of the Filipinos'?",
+            opts: [
+              "He denies Filipinos ever rest at noon",
+              "He argues one hour of labor under the scorching tropical sun equals a whole day's work in temperate Europe",
+              "He blames Chinese immigrants for the heat",
+              "He says Spaniards work even less in Madrid"
+            ],
+            ans: 1,
+            exp: "Rizal used <strong>biological/climatic science</strong>: tropical heat drains energy fast, so resting at midday is smart adaptation—not laziness!"
+          },
+          {
+            topic: "Indolence",
+            type: "CAUSE & EFFECT",
+            q: "Why did friar sermons praising poverty ('the rich man cannot enter heaven') fuel indolence according to Rizal?",
+            opts: [
+              "They forced farmers to burn their own rice fields",
+              "They discouraged ambition and economic productivity by painting wealth and hard-earned progress as sinful",
+              "They taught Filipinos how to invest in European banks",
+              "They lowered taxes on poor farmers"
+            ],
+            ans: 1,
+            exp: "When people are taught that striving for prosperity endangers their soul—and corrupt officials seize surplus anyway—<strong>initiative dies</strong>."
+          },
+          {
+            topic: "Indolence",
+            type: "MYTH-BUSTER",
+            q: "Which vice did Rizal point out was tolerated and even profited from by the colonial government, worsening Filipino indolence?",
+            opts: [
+              "Reading banned newspapers",
+              "Cockfighting (sabong) and gambling",
+              "Exporting abaca fiber",
+              "Building irrigation canals"
+            ],
+            ans: 1,
+            exp: "The colonial treasury collected big taxes from <strong>cockfighting (sabong)</strong> and gambling licenses, encouraging quick-luck habits over steady labor."
+          },
+          {
+            topic: "Indolence",
+            type: "CONCEPT",
+            q: "What did Rizal mean by 'lack of national sentiment' as a root cause of indolence?",
+            opts: [
+              "Filipinos disliked music and poetry",
+              "A Filipino was treated as an isolated individual rather than a proud citizen working for a shared nation",
+              "The Philippines had too many regional languages",
+              "Spain banned the Philippine flag in 1890"
+            ],
+            ans: 1,
+            exp: "Quote check: <em>'A man in the Philippines is only an individual, not a member of a nation.'</em> Without collective pride, there is no drive for national progress."
+          },
+          {
+            topic: "Bayanihan",
+            type: "SCENARIO",
+            q: "In Dapitan, malaria plagued the town and the streets were dark. How did Rizal solve this using Bayanihan rather than waiting for Manila?",
+            opts: [
+              "He borrowed money from Hong Kong banks to hire foreign contractors",
+              "He mobilized local residents and his students to drain swamps, build a waterworks dam, and install coconut-oil street lamps",
+              "He moved the entire town to Zamboanga",
+              "He asked Governor-General Blanco to send Spanish engineers"
+            ],
+            ans: 1,
+            exp: "Rizal <strong>led by community action</strong>: with local townsfolk and his boys, he built a bamboo-and-brick water system, drained marshes, and lit the plaza."
+          },
+          {
+            topic: "Bayanihan",
+            type: "CONCEPT",
+            q: "How does Bayanihan differ from passive charity or dole-outs?",
+            opts: [
+              "It requires a written legal contract and interest payments",
+              "It is reciprocal, participatory solidarity where neighbors share effort toward a common good",
+              "It only applies to moving houses and never to disaster relief",
+              "It is mandated by Spanish municipal tax law"
+            ],
+            ans: 1,
+            exp: "<strong>Shared effort + mutual dignity</strong>: everyone pitches in knowing that when another household needs lifting, the community shows up."
+          },
+          {
+            topic: "Bayanihan",
+            type: "HISTORY LINK",
+            q: "In Noli Me Tángere and El Filibusterismo, which character best embodies Rizal's ideal of selfless civic solidarity (bayanihan) vs. lone vengeance?",
+            opts: [
+              "Don Custodio",
+              "Elías (who sacrifices himself for the country's dawn)",
+              "Doña Victorina",
+              "Capitán Tiago"
+            ],
+            ans: 1,
+            exp: "<strong>Elías</strong> tells Basilio as he dies: <em>'I die without seeing the dawn brighten over my native land. You who have it to see, welcome it—and forget not those who fell during the night!'</em>"
+          },
+          {
+            topic: "Motto & Flower",
+            type: "SCENARIO",
+            q: "On which official Philippine state emblem is the National Motto 'Maka-Diyos, Maka-Tao, Makakalikasan at Makabansa' inscribed?",
+            opts: [
+              "The Philippine Flag's white triangle",
+              "The Great Seal of the Philippines",
+              "The Katipunan Sun emblem",
+              "The Supreme Court gavel"
+            ],
+            ans: 1,
+            exp: "Under <strong>RA 8491 (Sec. 42)</strong>, the National Motto is inscribed on a scroll at the base of the <strong>Great Seal of the Philippines</strong>."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "MYTH-BUSTER",
+            q: "Is the Sampaguita scientifically native only to the Philippines?",
+            opts: [
+              "Yes, it grows nowhere else on Earth",
+              "No—Jasminum sambac is native to tropical Asia (India/Himalayas region), but adopted deeply into Philippine culture and declared National Flower in 1934",
+              "No—it was brought from Mexico on the last Galleon in 1815",
+              "Yes, it was discovered by José Rizal in Dapitan"
+            ],
+            ans: 1,
+            exp: "Great trivia trap! <em>Jasminum sambac</em> (Arabian jasmine) originated in South/Southeast Asia, yet became an iconic Filipino symbol long before <strong>Proc. No. 652 (1934)</strong>."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "FAST FACT",
+            q: "Alongside declaring the Sampaguita as the National Flower in Proclamation No. 652 (1934), what did Gov. Gen. Frank Murphy declare as the National Tree?",
+            opts: [
+              "Acacia",
+              "Molave",
+              "Narra (Pterocarpus indicus)",
+              "Mango"
+            ],
+            ans: 2,
+            exp: "Proc. No. 652 (Feb 1, 1934) named two national symbols at once: <strong>Sampaguita (flower)</strong> and <strong>Narra (tree)</strong>!"
+          },
+          {
+            topic: "Motto & Flower",
+            type: "CONCEPT",
+            q: "Notice the four elements of the National Motto: Maka-Diyos, Maka-Tao, Makakalikasan, Makabansa. Which value was specifically elevated alongside God, People, and Country in 1998?",
+            opts: [
+              "Maka-Agham (Pro-Science)",
+              "Makakalikasan (Pro-Environment / Nature)",
+              "Maka-Yaman (Pro-Wealth)",
+              "Maka-Sining (Pro-Arts)"
+            ],
+            ans: 1,
+            exp: "<strong>Makakalikasan</strong> highlights environmental stewardship—connecting faith, humanity, nature, and patriotism into one civic pledge."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "LEGAL & SYMBOLS",
+            q: "Which common classroom belief about José Rizal and Philippine national symbols is actually a legal myth according to the NHCP/NCCA?",
+            opts: [
+              "That RA 8491 sets the National Motto",
+              "That a specific Philippine Republic Act officially proclaimed José Rizal as the sole 'National Hero'",
+              "That Sampaguita was proclaimed in 1934",
+              "That Arnis is the National Martial Art and Sport (RA 9850)"
+            ],
+            ans: 1,
+            exp: "Exam favorite! <strong>No law explicitly declares Rizal as 'the' National Hero</strong>—his status rests on historical consensus, public veneration, Dec 30 holiday proclamations, and RA 1425 (Rizal Law)."
+          }
+        ]
+      },
+      {
+        id: "set3",
+        num: "Set 03",
+        title: "Professor's Final Boss Drill",
+        desc: "Hard-mode exam traps: timelines, exact names, look-alike documents, and high-yield synthesis across all 6 topics.",
+        tags: ["Exam Traps", "Timelines", "Hard Mode"],
+        questions: [
+          {
+            topic: "Trials & Execution",
+            type: "TIMELINE",
+            q: "Put Rizal's final month (1896) in the exact chronological order:",
+            opts: [
+              "Trial at Cuartel de España → Polavieja signs death warrant → Preliminary investigation → Execution",
+              "Preliminary investigation (Nov 20) → Trial (Dec 26) → Death warrant signed (Dec 28) → Execution (Dec 30)",
+              "Death warrant signed (Dec 24) → Trial (Dec 26) → Cocinilla given to Trinidad → Preliminary investigation",
+              "Preliminary investigation (Dec 20) → Polavieja signs warrant (Dec 25) → Trial (Dec 26) → Execution (Dec 30)"
+            ],
+            ans: 1,
+            exp: "Clean timeline: <strong>Nov 20</strong> (Col. Olive preliminary probe) → <strong>Dec 26</strong> (Cuartel de España trial) → <strong>Dec 28</strong> (Polavieja signs) → <strong>Dec 30</strong> (Bagumbayan)."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "EXAM TRAP",
+            q: "Who was the Judge Advocate General (Auditor General of War) who reviewed Rizal's trial record and recommended immediate execution by firing squad?",
+            opts: [
+              "Col. Francisco Olive",
+              "Don Nicolás de la Peña",
+              "Capt. Rafael Domínguez",
+              "Lt. Col. José Togores Arjona"
+            ],
+            ans: 1,
+            exp: "Watch the 3 Spanish legal names: <strong>Olive</strong> = preliminary probe; <strong>Domínguez</strong> = special judge advocate reading charges; <strong>Nicolás de la Peña</strong> = Auditor General who recommended death!"
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "What book did Rizal leave to Josephine Bracken on the morning of his execution, inscribed 'To my dear and unhappy wife, Josephine'?",
+            opts: [
+              "The Count of Monte Cristo by Alexandre Dumas",
+              "The Imitation of Christ by Thomas à Kempis",
+              "Uncle Tom's Cabin by Harriet Beecher Stowe",
+              "Lives of the Saints"
+            ],
+            ans: 1,
+            exp: "<strong>The Imitation of Christ</strong> (<em>La Imitación de Cristo</em>) by Thomas à Kempis—signed <em>'To my dear and unhappy wife, Josephine. Dec. 30th, 1896. Jose Rizal.'</em>"
+          },
+          {
+            topic: "Trials & Execution",
+            type: "EXAM TRAP",
+            q: "Why did Rizal ask the firing squad commander to spare his head?",
+            opts: [
+              "He wanted his face intact so his mother and family could recognize him with dignity",
+              "He believed a head shot was against Catholic burial rites",
+              "He hoped to survive the chest wounds",
+              "He wanted to keep his bowler hat undamaged"
+            ],
+            ans: 0,
+            exp: "His request: <strong>'Spare my head'</strong> (aim at his heart/torso) so his face wouldn't be disfigured for his grieving mother and sisters."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "CONTROVERSY",
+            q: "What is the core historical debate surrounding the 'Retraction Document' allegedly signed by Rizal on Dec 29, 1896?",
+            opts: [
+              "Whether Rizal retracted his Tagalog novels to become Governor-General",
+              "Whether Rizal truly abjured Masonry and returned to the Catholic Church (claimed by Fr. Vicente Balaguer, disputed by anti-retraction historians over handwriting, burial, and missing original until 1935)",
+              "Whether Rizal retracted his support for the Women of Malolos",
+              "Whether the poem Mi Último Adiós was written by Marcelo del Pilar"
+            ],
+            ans: 1,
+            exp: "Key witness for retraction: <strong>Fr. Vicente Balaguer</strong> (and Fr. Pío Pi); document rediscovered in <strong>1935</strong> by Fr. Manuel García. Skeptics point to his secret Paco burial & discrepancies in copies."
+          },
+          {
+            topic: "Trials & Execution",
+            type: "FAST FACT",
+            q: "What were Rizal's final recorded Latin words just before the shots rang out at Bagumbayan?",
+            opts: [
+              "Dulce et decorum est!",
+              "Consummatum est!",
+              "Veni, vidi, vici!",
+              "In manus tuas!"
+            ],
+            ans: 1,
+            exp: "<strong>'Consummatum est!'</strong> ('It is finished!'), echoing Christ's final words on the cross."
+          },
+          {
+            topic: "A Century Hence",
+            type: "EXAM TRAP",
+            q: "Which three major causes did Rizal identify in Part I of 'The Philippines a Century Hence' for why Filipinos forgot their own rich heritage?",
+            opts: [
+              "Earthquakes, typhoons, and volcanic eruptions",
+              "Spain's military policies, deterioration of indigenous culture, and passivity/submissiveness",
+              "British invasion, Dutch blockades, and American tariffs",
+              "Railroads, telegraph lines, and steamships"
+            ],
+            ans: 1,
+            exp: "Three pillars of decline in Part I: <strong>(1) Spanish military policies</strong>, <strong>(2) Loss/deterioration of native culture</strong>, and <strong>(3) Passivity & submission</strong>."
+          },
+          {
+            topic: "A Century Hence",
+            type: "QUOTE ID",
+            q: "In 'The Philippines a Century Hence,' Rizal compares Spain trying to keep Filipinos ignorant to someone trying to:",
+            opts: [
+              "Empty the Pacific Ocean with a coconut shell",
+              "Stop a river or prevent a spark from catching dry leaves",
+              "Paint over a dark storm cloud",
+              "Chain the wind in a bamboo cage"
+            ],
+            ans: 1,
+            exp: "Rizal warned that suppressing education only dams up pressure—like stopping a river or trying to smother a spark among dry leaves."
+          },
+          {
+            topic: "A Century Hence",
+            type: "FAST FACT",
+            q: "Which of the following is NOT one of the reforms Rizal demanded in 'The Philippines a Century Hence'?",
+            opts: [
+              "Freedom of the press",
+              "Filipino deputies in the Spanish Cortes",
+              "Secularization / curbing friar abuses and equal justice",
+              "Immediate deportation of all Spanish civilians"
+            ],
+            ans: 3,
+            exp: "Rizal never advocated hatred or mass deportation of Spaniards—he demanded <strong>equal rights, free press, Cortes representation, and honest justice</strong>."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "EXAM TRAP",
+            q: "How many women of Malolos signed the December 12, 1888 petition to Governor-General Weyler for a night school?",
+            opts: [
+              "12 young women",
+              "20 young women",
+              "25 young women",
+              "30 young women"
+            ],
+            ans: 1,
+            exp: "Remember the famous number: <strong>20 young women of Malolos</strong> (many from the Tiongson, Tantoco, Reyes, and Uitangcoy families)."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "FAST FACT",
+            q: "Who was the Spanish parish priest of Malolos who fiercely opposed the women's request for a Spanish night school?",
+            opts: [
+              "Fr. José Rodríguez",
+              "Fr. Felipe García",
+              "Fr. Vicente Balaguer",
+              "Fr. Salvador Font"
+            ],
+            ans: 1,
+            exp: "<strong>Fr. Felipe García</strong> opposed the night school, fearing educated women would question clerical authority—yet Gov. Gen. Weyler approved it on condition that Guadalupe Reyes teach instead of Sandiko."
+          },
+          {
+            topic: "Women of Malolos",
+            type: "CONCEPT",
+            q: "Why did Rizal write the Malolos letter in Tagalog instead of Spanish (unlike his La Solidaridad essays)?",
+            opts: [
+              "He had forgotten how to write Spanish in London",
+              "So the women of Malolos and ordinary Filipinos—not just Madrid politicians—could read and understand its message directly",
+              "Because London printers only had Tagalog type",
+              "Because Spanish law banned letters in Spanish"
+            ],
+            ans: 1,
+            exp: "Writing in <strong>Tagalog</strong> ensured the Malolos women and everyday Filipinos could absorb his empowerment message directly—no translator needed!"
+          },
+          {
+            topic: "Women of Malolos",
+            type: "QUOTE ID",
+            q: "Which metaphor did Rizal use in the Malolos letter to warn that enslaved or fearful mothers pass servitude down to their children?",
+            opts: [
+              "'A broken jar spills all water'",
+              "'A tree is known by its fruit' / 'Whatever the mother is, so will the son be'",
+              "'Iron sharpens iron'",
+              "'Gold must pass through fire'"
+            ],
+            ans: 1,
+            exp: "Rizal warned that <strong>ignorant, submissive mothers raise servile children</strong>—hence educating women uplifts the entire next generation."
+          },
+          {
+            topic: "Indolence",
+            type: "TIMELINE",
+            q: "When was 'The Indolence of the Filipinos' serialized in La Solidaridad?",
+            opts: [
+              "July 15 to September 15, 1890 (5 parts)",
+              "September 30, 1889 to February 1, 1890 (4 parts)",
+              "February 22, 1889 (single issue)",
+              "March 21, 1887 (single pamphlet)"
+            ],
+            ans: 0,
+            exp: "Keep all 3 dates razor-sharp: <strong>Malolos</strong> = Feb 22, 1889 | <strong>Century Hence</strong> = Sept 1889–Feb 1890 (4 parts) | <strong>Indolence</strong> = July 15–Sept 15, 1890 (5 parts)."
+          },
+          {
+            topic: "Indolence",
+            type: "CAUSE & EFFECT",
+            q: "In Part III of 'The Indolence of the Filipinos,' why did Spanish-era coastal towns suffer repeated devastation that discouraged farming?",
+            opts: [
+              "Frequent Moro/pirate raids while disarmed natives were forbidden or unable to defend themselves effectively",
+              "British fleets occupied every coastal village for 50 years",
+              "Filipinos refused to build boats",
+              "Tsunamis destroyed all crops every July"
+            ],
+            ans: 0,
+            exp: "Because Spain disarmed locals or dragged men away to foreign wars, <strong>pirate raids</strong> burned coastal towns and enslaved villagers—killing any incentive to build wealth."
+          },
+          {
+            topic: "Indolence",
+            type: "EXAM TRAP",
+            q: "How did Rizal describe the colonial 'education' available to most Filipinos in 'The Indolence of the Filipinos'?",
+            opts: [
+              "Highly scientific and agricultural",
+              "A brutalizing, parrot-like repetition of prayers and Latin formulas that killed curiosity and practical skill",
+              "Completely free and available in every barrio",
+              "Focused entirely on engineering and trade"
+            ],
+            ans: 1,
+            exp: "Rizal slammed colonial schooling for turning students into <strong>parrots</strong>—memorizing doctrines without science, agriculture, or critical thought."
+          },
+          {
+            topic: "Indolence",
+            type: "SCENARIO",
+            q: "A farmer grows double the rice harvest, only to have corrupt local officials, bandala quotas, and friar fees seize most of it. Which section of Rizal's essay explains why he stops planting extra next year?",
+            opts: [
+              "Pre-colonial prosperity",
+              "Lack of moral and material stimulus/incentive",
+              "Tropical climate adaptation",
+              "Galleon navigation errors"
+            ],
+            ans: 1,
+            exp: "Rizal asked bluntly: <em>Why work hard if you do not reap the fruit of your labor?</em> Eliminating reward guarantees economic stagnation."
+          },
+          {
+            topic: "Bayanihan",
+            type: "EXAM TRAP",
+            q: "Which of the following is NOT one of the 5 stated aims of Rizal's La Liga Filipina (1892)?",
+            opts: [
+              "Unite the whole archipelago into one compact, vigorous, and homogeneous body",
+              "Mutual protection in every want and necessity",
+              "Defense against all violence and injustice",
+              "Launch an immediate armed ambush on Intramuros"
+            ],
+            ans: 3,
+            exp: "La Liga Filipina's 5 aims were <strong>unity, mutual protection, defense against injustice, encouragement of education/agriculture/commerce, and study/application of reforms</strong>—pure civic Bayanihan, NOT armed ambush."
+          },
+          {
+            topic: "Bayanihan",
+            type: "SCENARIO",
+            q: "How did Rizal's Dapitan school (Talisay) mirror the Filipino value of Bayanihan?",
+            opts: [
+              "Students paid high gold tuition to Spanish tutors",
+              "Rizal taught boys academics, gymnastics, and languages for free, while students helped tend crops, build structures, and maintain the community",
+              "Only sons of Spanish governors could enroll",
+              "Classes met only during town fiestas"
+            ],
+            ans: 1,
+            exp: "At Talisay, <strong>learning met shared labor</strong>: no tuition fees—students contributed work to the farm, waterworks, and garden while receiving holistic education."
+          },
+          {
+            topic: "Bayanihan",
+            type: "CONCEPT",
+            q: "In contemporary Filipino civic culture, how does 'Bayanihan' connect directly to Rizal's idea of nation-building?",
+            opts: [
+              "It promotes relying solely on foreign aid during crises",
+              "It proves ordinary citizens—not just lone heroes—build a resilient nation through voluntary collective action",
+              "It restricts cooperation only to blood relatives",
+              "It replaces all formal laws and taxation"
+            ],
+            ans: 1,
+            exp: "Rizal argued that salvation comes when citizens move from passive bystanders to active <strong>kababayan</strong>—collective civic responsibility."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "EXAM TRAP",
+            q: "Which pairing of Republic Act and subject is 100% accurate?",
+            opts: [
+              "RA 1425 = National Motto | RA 8491 = Rizal Law",
+              "RA 1425 = Rizal Law | RA 8491 = Flag and Heraldic Code (National Motto)",
+              "RA 8491 = Sampaguita Proclamation | RA 652 = National Motto",
+              "RA 9850 = National Flower | RA 8491 = National Sport"
+            ],
+            ans: 1,
+            exp: "Don't swap these two! <strong>RA 1425 (1956)</strong> = Rizal Law (Claro M. Recto / Jose P. Laurel). <strong>RA 8491 (1998)</strong> = Flag & Heraldic Code (National Motto)."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "FAST FACT",
+            q: "In the Pledge of Allegiance to the Philippine Flag (Panunumpa ng Katapatan sa Watawat) under RA 8491, how does it conclude?",
+            opts: [
+              "'...Mabuhay ang Pilipinas magpakailanman.'",
+              "'...para sa bayan ng mga bayaning maka-Diyos, makatao, makakalikasan, at makabansa.'",
+              "'...sa ngalan ng Republika at ng Katipunan.'",
+              "'...isang bansa, isang watawat, isang wika.'"
+            ],
+            ans: 1,
+            exp: "The Pledge ends by echoing the <strong>exact four-fold National Motto</strong>: <em>maka-Diyos, makatao, makakalikasan, at makabansa</em>!"
+          },
+          {
+            topic: "Motto & Flower",
+            type: "EXAM TRAP",
+            q: "In 2013, Congress passed a bill proposing to add which flower as a co-National Flower alongside Sampaguita—only for it to be vetoed?",
+            opts: [
+              "Gumamela",
+              "Waling-waling",
+              "Ylang-ylang",
+              "Cadena de Amor"
+            ],
+            ans: 1,
+            exp: "<strong>Waling-waling</strong> was proposed as a second national flower in 2013, but President Benigno Aquino III vetoed it so <strong>Sampaguita</strong> remained the sole National Flower."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "FAST FACT",
+            q: "How many petals typically distinguish the classic single-flowered Sampaguita (Jasminum sambac) garland variety, and what does its white color symbolize?",
+            opts: [
+              "Star-like white petals symbolizing purity, simplicity, and humility",
+              "Thorny red petals symbolizing war",
+              "Purple petals symbolizing royal Spanish blood",
+              "Yellow petals symbolizing gold mines"
+            ],
+            ans: 0,
+            exp: "Its crisp <strong>white star-shaped petals</strong> symbolize purity, humility, and sincerity—strung into garlands to welcome guests and honor heroes."
+          },
+          {
+            topic: "Motto & Flower",
+            type: "SYNTHESIS",
+            q: "Which of these statements links Rizal's essays, Bayanihan, and the National Motto most accurately?",
+            opts: [
+              "Rizal urged Filipinos to abandon civic unity in favor of colonial submission",
+              "Rizal's call for reason (Malolos), self-respect & liberty (Indolence/Century Hence), and civic solidarity (Bayanihan/La Liga) directly underpin a Maka-Diyos, Maka-Tao, Makakalikasan, and Makabansa citizenry",
+              "Rizal rejected religion completely and opposed community cooperatives",
+              "All three essays were written after Rizal's execution in 1898"
+            ],
+            ans: 1,
+            exp: "Big picture locked in! Everything in your exam coverage connects: <strong>enlightened reason + dignity + collective action + love of God, people, nature, and country</strong>."
+          }
+        ]
+      }
+    ];
+
+    const TOPICS = [
+      "Trials & Execution",
+      "A Century Hence",
+      "Women of Malolos",
+      "Indolence",
+      "Bayanihan",
+      "Motto & Flower"
+    ];
+
+    const STORAGE_KEY = "rizal_quiz_lab_v1";
+    let state = {
+      blitz: false,
+      shuffle: false,
+      activeSetId: null,
+      questions: [],
+      idx: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      missed: [],
+      topicStats: {},
+      timerId: null,
+      timeLeft: 15,
+      saved: loadSaved()
+    };
+
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { sets: {} };
+      } catch {
+        return { sets: {} };
+      }
+    }
+
+    function saveProgress(setId, score, total, masteredIds) {
+      const prev = state.saved.sets[setId] || { best: 0, total, mastered: [] };
+      const merged = Array.from(new Set([...(prev.mastered || []), ...masteredIds]));
+      state.saved.sets[setId] = {
+        best: Math.max(prev.best, score),
+        total,
+        mastered: merged
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved)); } catch {}
+      updateGlobalMastery();
+    }
+
+    function updateGlobalMastery() {
+      let count = 0;
+      SETS.forEach(s => {
+        const rec = state.saved.sets[s.id];
+        if (rec && rec.mastered) count += rec.mastered.length;
+      });
+      document.getElementById("globalMastery").textContent = `${count} / 75`;
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("setsGrid");
+      grid.innerHTML = SETS.map(s => {
+        const rec = state.saved.sets[s.id];
+        const badgeText = rec ? `Best: ${rec.best}/${s.questions.length}` : `${s.questions.length} MCQs`;
+        const isDone = rec && rec.best >= Math.ceil(s.questions.length * 0.8);
+        return `
+          <div class="set-card" onclick="startSet('${s.id}')">
+            <div>
+              <div class="set-num">
+                <span>${s.num}</span>
+                <span class="set-badge ${isDone ? "done" : ""}">${badgeText}</span>
+              </div>
+              <div class="set-title">${s.title}</div>
+              <div class="set-desc">${s.desc}</div>
+            </div>
+            <div>
+              <div class="set-tags" style="margin-bottom:14px;">
+                ${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <div class="set-cta">
+                <span>${rec ? "Practice Again" : "Start Set"}</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateGlobalMastery();
+    }
+
+    function toggleBlitz() {
+      state.blitz = !state.blitz;
+      const btn = document.getElementById("blitzToggle");
+      btn.classList.toggle("active", state.blitz);
+      btn.textContent = `⏱ 15s Blitz: ${state.blitz ? "ON" : "OFF"}`;
+      if (state.activeSetId && !document.getElementById("quizView").classList.contains("hidden")) {
+        if (state.blitz && !state.answered) startTimer();
+        else stopTimer();
+      }
+    }
+
+    function toggleShuffle() {
+      state.shuffle = !state.shuffle;
+      const btn = document.getElementById("shuffleToggle");
+      btn.classList.toggle("active", state.shuffle);
+      btn.textContent = `🔀 Shuffle: ${state.shuffle ? "ON" : "OFF"}`;
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startSet(setId, customQuestions = null) {
+      const setObj = SETS.find(s => s.id === setId);
+      if (!setObj) return;
+
+      const base = customQuestions
+        ? customQuestions
+        : setObj.questions.map((q, i) => ({ ...q, _qid: `${setId}_${i}` }));
+
+      state.activeSetId = setId;
+      state.questions = state.shuffle ? shuffleArr(base) : base;
+      state.idx = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.missed = [];
+      state.masteredThisRun = [];
+      state.topicStats = {};
+      TOPICS.forEach(t => state.topicStats[t] = { ok: 0, total: 0 });
+
+      document.getElementById("activeSetLabel").textContent = customQuestions
+        ? `${setObj.num} · Missed Drill`
+        : `${setObj.num} · ${setObj.title}`;
+
+      showView("quizView");
+      renderQuestion();
+    }
+
+    function restartCurrentSet() {
+      if (state.activeSetId) startSet(state.activeSetId);
+    }
+
+    function retryMissed() {
+      if (state.missed.length > 0) {
+        startSet(state.activeSetId, [...state.missed]);
+      }
+    }
+
+    function goHome() {
+      stopTimer();
+      state.activeSetId = null;
+      renderHome();
+      showView("homeView");
+    }
+
+    function showView(id) {
+      ["homeView", "quizView", "summaryView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      state.answered = false;
+      const q = state.questions[state.idx];
+      const total = state.questions.length;
+
+      document.getElementById("qType").textContent = q.type;
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qCounter").textContent = `${state.idx + 1} / ${total}`;
+      document.getElementById("liveScore").textContent = state.score;
+      document.getElementById("streakPill").textContent = `🔥 Streak: ${state.streak}`;
+      document.getElementById("progressFill").style.width = `${(state.idx / total) * 100}%`;
+      document.getElementById("qText").textContent = q.q;
+
+      const profBox = document.getElementById("profBox");
+      profBox.classList.add("hidden");
+      profBox.classList.remove("is-correct", "is-wrong");
+      document.getElementById("nextBtn").classList.add("hidden");
+
+      const letters = ["A", "B", "C", "D"];
+      const list = document.getElementById("optionsList");
+      list.innerHTML = q.opts.map((opt, i) => `
+        <button class="opt-btn" onclick="chooseOption(${i})" data-idx="${i}">
+          <span class="opt-key">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+
+      if (state.blitz) startTimer();
+      else document.getElementById("timerPill").classList.add("hidden");
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timeLeft = 15;
+      const pill = document.getElementById("timerPill");
+      pill.classList.remove("hidden", "danger");
+      pill.textContent = `${state.timeLeft}s`;
+
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        pill.textContent = `${state.timeLeft}s`;
+        if (state.timeLeft <= 5) pill.classList.add("danger");
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          chooseOption(-1); // Time out
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function chooseOption(choice) {
+      if (state.answered) return;
+      state.answered = true;
+      stopTimer();
+
+      const q = state.questions[state.idx];
+      const isCorrect = choice === q.ans;
+      const btns = document.querySelectorAll(".opt-btn");
+
+      btns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add("correct");
+        else if (i === choice) btn.classList.add("wrong");
+      });
+
+      if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { ok: 0, total: 0 };
+      state.topicStats[q.topic].total++;
+
+      if (isCorrect) {
+        state.score++;
+        state.streak++;
+        state.topicStats[q.topic].ok++;
+        state.masteredThisRun.push(q._qid);
+      } else {
+        state.streak = 0;
+        state.missed.push(q);
+      }
+
+      document.getElementById("liveScore").textContent = state.score;
+      document.getElementById("streakPill").textContent = `🔥 Streak: ${state.streak}`;
+
+      const profBox = document.getElementById("profBox");
+      profBox.classList.remove("hidden");
+      profBox.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+      document.getElementById("profVerdict").textContent = isCorrect
+        ? "✓ SHARP! PROFESSOR'S TAKEAWAY"
+        : (choice === -1 ? "⏱ TIME UP! PROFESSOR'S TAKEAWAY" : "✕ LOCK THIS IN! PROFESSOR'S TAKEAWAY");
+      document.getElementById("profExplain").innerHTML = q.exp;
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = state.idx + 1 >= state.questions.length ? "View Mastery Report →" : "Next Question →";
+    }
+
+    function nextQuestion() {
+      if (state.idx + 1 < state.questions.length) {
+        state.idx++;
+        renderQuestion();
+      } else {
+        finishSet();
+      }
+    }
+
+    function finishSet() {
+      stopTimer();
+      document.getElementById("progressFill").style.width = "100%";
+      const total = state.questions.length;
+      const pct = Math.round((state.score / total) * 100);
+
+      saveProgress(state.activeSetId, state.score, total, state.masteredThisRun);
+
+      document.getElementById("finalScore").textContent = `${state.score} / ${total} (${pct}%)`;
+      let rank = "Needs Quick Re-Drill";
+      if (pct >= 92) rank = "Bagumbayan Topnotcher (Exam Ready!)";
+      else if (pct >= 80) rank = "La Solidaridad Scholar";
+      else if (pct >= 65) rank = "Propaganda Movement Recruit";
+      document.getElementById("finalRank").textContent = rank;
+
+      document.getElementById("finalSub").textContent = state.missed.length === 0
+        ? "Zero mistakes—you crushed every topic in this set!"
+        : `${state.missed.length} question(s) missed. Hit 'Drill Missed Only' to lock them in fast.`;
+
+      const retryBtn = document.getElementById("retryMissedBtn");
+      retryBtn.classList.toggle("hidden", state.missed.length === 0);
+
+      const breakdown = document.getElementById("topicBreakdown");
+      breakdown.innerHTML = Object.entries(state.topicStats)
+        .filter(([, v]) => v.total > 0)
+        .map(([topic, v]) => {
+          const tPct = Math.round((v.ok / v.total) * 100);
+          const color = tPct >= 80 ? "var(--green)" : (tPct >= 50 ? "var(--gold)" : "var(--red)");
+          return `
+            <div class="topic-row">
+              <span>${topic}</span>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${tPct}%; background:${color};"></div></div>
+              <span style="text-align:right; font-weight:700;">${v.ok}/${v.total}</span>
+            </div>
+          `;
+        }).join("");
+
+      showView("summaryView");
+    }
+
+    // Keyboard shortcuts for speed-drilling
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("quizView").classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      const map = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3 };
+      if (!state.answered && key in map) {
+        e.preventDefault();
+        chooseOption(map[key]);
+      } else if (state.answered && (key === "enter" || key === " ")) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
